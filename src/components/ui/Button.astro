@@ -11,6 +11,8 @@ interface Props {
   size?: 'sm' | 'md' | 'lg';
   icon?: 'diagonal' | 'right' | 'none';
   type?: 'button' | 'submit';
+  /** Stretch to the full width below the sm breakpoint. */
+  blockMobile?: boolean;
   class?: string;
   [key: string]: unknown;
 }
@@ -20,6 +22,7 @@ const {
   size = 'md',
   icon = 'diagonal',
   type = 'button',
+  blockMobile = false,
   class: className,
   ...rest
 } = Astro.props;
@@ -30,7 +33,13 @@ const label = await Astro.slots.render('default');
 <Tag
   href={href}
   type={href ? undefined : type}
-  class:list={['button', `button--${variant}`, `button--size-${size}`, className]}
+  class:list={[
+    'button',
+    `button--${variant}`,
+    `button--size-${size}`,
+    { 'button--block-mobile': blockMobile },
+    className,
+  ]}
   {...rest}
 >
   <span class="button__fill" aria-hidden="true"></span>
@@ -67,6 +76,14 @@ const label = await Astro.slots.render('default');
       white-space: nowrap;
       cursor: pointer;
       transition: color 0.6s var(--ease-hawk);
+    }
+    .button--block-mobile {
+      width: 100%;
+      justify-content: center;
+
+      @media (min-width: 40rem) {
+        width: auto;
+      }
     }
     .button:hover,
     .button:focus-visible {

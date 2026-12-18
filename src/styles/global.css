@@ -68,6 +68,16 @@
     -moz-osx-font-smoothing: grayscale;
     font-synthesis: none;
   }
+  a,
+  button,
+  label,
+  summary,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
   html.lenis,
   html.lenis body {
     height: auto;

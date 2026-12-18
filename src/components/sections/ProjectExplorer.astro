@@ -126,7 +126,7 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
     .project-explorer__filter {
       display: inline-flex;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 14px 16px;
       background: transparent;
       border: 1px solid var(--color-rule);
       color: var(--color-graphite);
@@ -160,9 +160,15 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       letter-spacing: 0.06em;
     }
     .project-explorer__view {
+      position: relative;
       padding-bottom: 3px;
       color: var(--color-steel);
       text-decoration: none;
+    }
+    .project-explorer__view::before {
+      content: '';
+      position: absolute;
+      inset: -13px -10px -10px;
     }
     .project-explorer__view--active {
       color: var(--color-graphite);

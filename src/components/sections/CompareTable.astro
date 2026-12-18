@@ -36,7 +36,7 @@ const { heading, highlight } = Astro.props;
             <tr class="compare-table__row" data-compare-row>
               <th scope="row">{row.label}</th>
               {compare.columns.map((c) => (
-                <td class:list={{ 'compare-table__hl': c.key === highlight }}>
+                <td class:list={{ 'compare-table__hl': c.key === highlight }} data-label={c.label}>
                   <Rating value={row[c.key]} />
                 </td>
               ))}
@@ -76,15 +76,12 @@ const { heading, highlight } = Astro.props;
       line-height: 1.031;
       letter-spacing: -0.035em;
     }
-    .compare-table__scroll {
-      overflow-x: auto;
-    }
     .compare-table__table {
       width: 100%;
-      min-width: 720px;
       border-collapse: collapse;
       text-align: left;
     }
+
     .compare-table__table thead th {
       padding: 0 16px 16px 0;
       border-bottom: 1px solid rgb(255 255 255 / 0.3);
@@ -118,6 +115,53 @@ const { heading, highlight } = Astro.props;
     .compare-table__table td.compare-table__hl {
       color: #fff;
       font-weight: 500;
+    }
+
+    /* Phones: each row becomes a card, every delivery model on its own line. */
+    @media (max-width: 47.99rem) {
+      .compare-table__table,
+      .compare-table__table tbody,
+      .compare-table__table tr,
+      .compare-table__table th,
+      .compare-table__table td {
+        display: block;
+      }
+      .compare-table__table thead {
+        display: none;
+      }
+      .compare-table__table tbody {
+        border-top: 1px solid rgb(255 255 255 / 0.3);
+      }
+      .compare-table__table tbody tr {
+        padding-block: 24px;
+        border-bottom: 1px solid rgb(255 255 255 / 0.14);
+      }
+      .compare-table__table tbody th,
+      .compare-table__table td {
+        border-bottom: 0;
+      }
+      .compare-table__table tbody th {
+        padding: 0 0 12px;
+      }
+      .compare-table__table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 0;
+        font-size: 16px;
+      }
+      .compare-table__table td::before {
+        content: attr(data-label);
+        color: var(--color-ash);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 14px;
+        letter-spacing: 0.1em;
+      }
+      .compare-table__table td.compare-table__hl::before {
+        color: var(--color-signal);
+      }
     }
   }
 </style>

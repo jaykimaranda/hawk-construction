@@ -83,8 +83,14 @@ const pad = (n: number) => String(n).padStart(3, '0');
       margin: 0;
     }
     .project-title__crumbs a {
+      position: relative;
       color: var(--color-graphite);
       text-decoration: none;
+    }
+    .project-title__crumbs a::before {
+      content: '';
+      position: absolute;
+      inset: -14px -6px;
     }
     .project-title__crumbs a:hover {
       color: var(--color-signal);

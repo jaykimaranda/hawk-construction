@@ -84,7 +84,7 @@ const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
   <div class="quote-form__footer">
     <p class="quote-form__note">We only use your details to reply to this enquiry.</p>
     <div class="quote-form__submit-wrap">
-      <Button type="submit" size="lg" class="quote-form__submit" data-quote-submit>Send enquiry</Button>
+      <Button type="submit" size="lg" blockMobile class="quote-form__submit" data-quote-submit>Send enquiry</Button>
       <span class="quote-form__progress" data-quote-progress aria-hidden="true"></span>
     </div>
   </div>
@@ -144,7 +144,7 @@ const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
     }
     .quote-form__input {
       width: 100%;
-      padding: 6px 0 12px;
+      padding: 10px 0 12px;
       background: transparent;
       border: 0;
       border-bottom: 1px solid var(--color-rule);
@@ -200,7 +200,7 @@ const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
     }
     .quote-form__chip span {
       display: inline-block;
-      padding: 10px 16px;
+      padding: 12px 16px;
       border: 1px solid var(--color-rule);
       color: var(--color-graphite);
       font-size: 15px;
@@ -229,13 +229,21 @@ const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
     }
     .quote-form__segment span {
       display: block;
-      padding: 12px 4px;
+      padding: 14px 2px;
       border-left: 1px solid var(--color-rule);
       color: var(--color-graphite);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 16px;
+      white-space: nowrap;
       text-align: center;
       transition: background-color 0.4s var(--ease-hawk);
+    }
+    @variant sm {
+      .quote-form__segment span {
+        padding-inline: 4px;
+        font-size: 13px;
+      }
     }
     .quote-form__segment:first-child span {
       border-left: 0;
@@ -280,6 +288,11 @@ const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
     }
     .quote-form__submit-wrap {
       position: relative;
+      width: 100%;
+
+      @variant sm {
+        width: auto;
+      }
     }
     .quote-form__progress {
       position: absolute;

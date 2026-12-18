@@ -87,10 +87,15 @@ const images = { 'office-vancouver': vancouver, 'office-kelowna': kelowna } as c
     }
     .offices__body {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 16px 24px;
       padding-top: 20px;
+
+      @variant md {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
       border-top: 1px solid rgb(255 255 255 / 0.25);
     }
     .offices__name {

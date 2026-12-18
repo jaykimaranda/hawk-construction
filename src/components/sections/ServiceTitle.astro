@@ -75,8 +75,14 @@ const s = service.data;
       margin: 0;
     }
     .service-title__crumbs a {
+      position: relative;
       color: var(--color-graphite);
       text-decoration: none;
+    }
+    .service-title__crumbs a::before {
+      content: '';
+      position: absolute;
+      inset: -14px -6px;
     }
     .service-title__crumbs a:hover {
       color: var(--color-signal);
