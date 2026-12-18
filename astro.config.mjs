@@ -7,6 +7,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://hawk.build',
   prefetch: { prefetchAll: true },
+  // Inline the per-page CSS so it doesn't block the first paint.
+  build: { inlineStylesheets: 'always' },
   fonts: [
     {
       provider: fontProviders.fontsource(),

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import { IMAGE_QUALITY, srcWidths } from '../../lib/images';
+import { IMAGE_FORMAT, IMAGE_QUALITY, srcWidths } from '../../lib/images';
 import ProjectCard from '../ui/ProjectCard.astro';
 
 /**
@@ -50,10 +50,12 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
           class="project-explorer__featured-img"
           src={f.image}
           alt={f.imageAlt}
-          widths={srcWidths(f.image, [800, 1400, 2000, 2400])}
+          widths={srcWidths(f.image, [480, 640, 700, 800, 1100, 1400, 2000, 2400])}
           quality={IMAGE_QUALITY}
+          format={IMAGE_FORMAT}
           sizes="100vw"
           loading="eager"
+          fetchpriority="high"
           data-reveal-img
         />
       </div>

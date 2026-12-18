@@ -40,7 +40,13 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <Font cssVariable="--font-inter-tight" preload />
+    <Font
+      cssVariable="--font-inter-tight"
+      preload={[
+        { weight: '400', style: 'normal', subset: 'latin' },
+        { weight: '500', style: 'normal', subset: 'latin' },
+      ]}
+    />
     <Font cssVariable="--font-jetbrains-mono" />
     <script is:inline>
       // Skip the first-visit loader for the rest of the session.

@@ -1,7 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import { IMAGE_QUALITY, srcWidths } from '../../lib/images';
+import { IMAGE_FORMAT, IMAGE_QUALITY, srcWidths } from '../../lib/images';
 
 /**
  * Image that reveals bottom-to-top with a clip-path and settles from scale 1.1 to 1.
@@ -25,7 +25,7 @@ const {
   src,
   alt,
   sizes = '(min-width: 1024px) 60vw, 100vw',
-  widths = [480, 800, 1200, 1600, 2000, 2400],
+  widths = [480, 640, 800, 1200, 1600, 2000, 2400],
   priority = false,
   reveal = true,
   parallax = false,
@@ -52,6 +52,7 @@ const {
     alt={alt}
     widths={srcWidths(src, widths)}
     quality={IMAGE_QUALITY}
+    format={IMAGE_FORMAT}
     sizes={sizes}
     loading={priority ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : 'auto'}

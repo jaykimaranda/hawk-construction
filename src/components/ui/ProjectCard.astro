@@ -33,7 +33,7 @@ const metaLines =
       class="project-card__media"
       src={p.image}
       alt={p.imageAlt}
-      sizes={size === 'large' ? '(min-width: 1024px) 62vw, 100vw' : '(min-width: 1024px) 30vw, 100vw'}
+      sizes={size === 'large' ? '(min-width: 1024px) 62vw, (min-width: 768px) 66vw, 92vw' : '(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 92vw'}
       transitionName={href ? `project-${project.id}` : undefined}
       zoom={Boolean(href)}
     />

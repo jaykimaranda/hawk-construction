@@ -207,7 +207,9 @@ import { nav, site } from '../../data/site';
     }
     .site-footer__wordmark {
       margin: 0;
-      color: var(--color-shadow);
+      color: transparent;
+      background: var(--color-shadow);
+      background-clip: text;
       font-size: var(--text-wordmark);
       font-weight: 700;
       line-height: 0.77;

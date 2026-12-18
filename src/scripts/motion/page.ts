@@ -29,7 +29,7 @@ export function prepareIntro(c: Conditions) {
   tl.add(() => {
     headings.forEach((el) => {
       gsap.set(el, { autoAlpha: 1 });
-      const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
+      const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: splitAria(el) });
       gsap.from(split.lines, { yPercent: 110, duration: 1.1, stagger: 0.1 });
     });
   }, 0);
@@ -132,6 +132,9 @@ export function setupMenu(c: Conditions): Cleanup | void {
 const ONCE = { start: 'top 88%', once: true } as const;
 
 /** 6. Headlines: line-by-line mask reveal. */
+/** Headings keep SplitText's aria-label; other elements can't carry one, so their split words stay readable instead. */
+const splitAria = (el: Element) => (/^H[1-6]$/.test(el.tagName) ? 'auto' : 'none');
+
 function splitHeadlines(c: Conditions) {
   $('[data-split]:not([data-split-hero])').forEach((el) => {
     if (c.reduced) {
@@ -142,6 +145,7 @@ function splitHeadlines(c: Conditions) {
       type: 'lines',
       mask: 'lines',
       linesClass: 'split-line',
+      aria: splitAria(el),
       autoSplit: true,
       onSplit(self) {
         if (el.dataset.revealed) return;
@@ -165,18 +169,25 @@ function scrollFill(c: Conditions) {
   const root = getComputedStyle(document.documentElement);
   const ink = root.getPropertyValue('--color-graphite').trim() || '#141517';
   const grey = root.getPropertyValue('--color-rule').trim() || '#c4c3be';
+  // Each word is painted by two background layers clipped to the text: ink on top of grey.
+  // Scrolling widens the ink layer, so every word fills left to right in reading order.
   $('[data-fill]').forEach((el) => {
-    const split = SplitText.create(el, { type: 'words', wordsClass: 'fill-word' });
-    gsap.fromTo(
-      split.words,
-      { color: grey },
-      {
-        color: ink,
-        ease: 'none',
-        stagger: 0.1,
-        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.5 },
-      },
-    );
+    const split = SplitText.create(el, { type: 'words', wordsClass: 'fill-word', aria: 'none' });
+    gsap.set(split.words, {
+      color: 'transparent',
+      backgroundImage: `linear-gradient(${ink}, ${ink}), linear-gradient(${grey}, ${grey})`,
+      backgroundRepeat: 'no-repeat',
+      backgroundSize: '0% 100%, 100% 100%',
+      backgroundClip: 'text',
+      webkitBackgroundClip: 'text',
+    });
+    gsap.to(split.words, {
+      backgroundSize: '100% 100%, 100% 100%',
+      ease: 'none',
+      duration: 0.3,
+      stagger: 0.1,
+      scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.5 },
+    });
   });
 }
 
@@ -320,11 +331,12 @@ function staggerGroups(c: Conditions) {
     $(parentSel).forEach((parent) => {
       const items = $(itemSel, parent);
       if (!items.length) return;
+      // Rows rise out of a clip, never half-transparent, so text keeps full contrast mid-reveal.
       gsap.from(items, {
-        autoAlpha: 0,
-        y: c.reduced ? 0 : 28,
+        ...(c.reduced ? { autoAlpha: 0 } : { clipPath: 'inset(0% 0% 100% 0%)', y: 28 }),
         duration: c.reduced ? 0.6 : 0.9,
         ease: c.reduced ? 'none' : 'hawk',
+        clearProps: 'clipPath',
         stagger: 0.08,
         scrollTrigger: { trigger: parent, start: 'top 85%', once: true },
       });
@@ -344,7 +356,7 @@ function processSteps(c: Conditions) {
   const lines = steps.map((s) => part(s, '[data-process-line]'));
   const numbers = steps.map((s) => part(s, '.process__step-number'));
   const bodies = steps.map((s) => part(s, '.process__step-body'));
-  const signal = getComputedStyle(section).getPropertyValue('--color-signal').trim() || '#ff5a1f';
+  const signal = getComputedStyle(section).getPropertyValue('--color-signal-ink').trim() || '#b93a08';
 
   if (c.reduced) {
     gsap.set(lines, { scaleX: 1 });
@@ -356,13 +368,20 @@ function processSteps(c: Conditions) {
   steps.forEach((s) => s.classList.remove('process__step--active'));
   const steel = getComputedStyle(numbers[0]!).color;
   gsap.set(lines, { scaleX: 0 });
-  gsap.set(bodies, { opacity: 0.3, y: 14 });
   gsap.set(numbers, { color: steel });
+  const dim = { opacity: 0.3, y: 14 };
+  const lit = { opacity: 1, y: 0 };
 
   if (c.lg) {
     // Pinned: one orange line runs across the five columns. Each step lights up as the line reaches it.
-    gsap.set(bodies[0], { opacity: 1, y: 0 });
     gsap.set(numbers[0], { color: signal });
+    // Waiting steps dim just before the section scrolls in, so nothing sits half-faded off screen.
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top bottom',
+      onEnter: () => gsap.set(bodies.slice(1), dim),
+      onLeaveBack: () => gsap.set(bodies.slice(1), lit),
+    });
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -377,7 +396,7 @@ function processSteps(c: Conditions) {
     steps.forEach((_, i) => {
       tl.to(lines[i], { scaleX: 1, duration: 1 }, i);
       if (i > 0) {
-        tl.to(bodies[i], { opacity: 1, y: 0, duration: 0.45, ease: 'hawk' }, i - 0.05);
+        tl.fromTo(bodies[i], dim, { ...lit, duration: 0.45, ease: 'hawk', immediateRender: false }, i - 0.05);
         tl.to(numbers[i], { color: signal, duration: 0.3 }, i - 0.05);
       }
     });
@@ -387,11 +406,17 @@ function processSteps(c: Conditions) {
 
   // Phones and tablets: steps are stacked. Each one draws its line and lights up as it scrolls in.
   steps.forEach((s, i) => {
+    ScrollTrigger.create({
+      trigger: s,
+      start: 'top bottom',
+      onEnter: () => gsap.set(bodies[i], dim),
+      onLeaveBack: () => gsap.set(bodies[i], lit),
+    });
     gsap
       .timeline({ scrollTrigger: { trigger: s, start: 'top 85%', end: 'top 50%', scrub: 0.6 } })
       .to(lines[i], { scaleX: 1, duration: 1, ease: 'none' }, 0)
       .to(numbers[i], { color: signal, duration: 0.3, ease: 'none' }, 0.1)
-      .to(bodies[i], { opacity: 1, y: 0, duration: 0.7, ease: 'hawk' }, 0.15);
+      .fromTo(bodies[i], dim, { ...lit, duration: 0.7, ease: 'hawk', immediateRender: false }, 0.15);
   });
 }
 

@@ -1,7 +1,11 @@
 import type { ImageMetadata } from 'astro';
 
-/** Encode quality for every responsive image: high enough that photos never look blocky. */
-export const IMAGE_QUALITY = 88;
+/**
+ * Every responsive image is AVIF: about half the bytes of WebP at the same look.
+ * Quality 65 in AVIF matches roughly 90 in WebP, so photos still never look blocky.
+ */
+export const IMAGE_FORMAT = 'avif';
+export const IMAGE_QUALITY = 65;
 
 /**
  * Responsive widths for a source: the steps below its own width, plus the full width,

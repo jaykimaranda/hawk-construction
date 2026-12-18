@@ -8,10 +8,13 @@
   /* Brand */
   --color-concrete: #ebebe8;
   --color-graphite: #141517;
-  --color-steel: #6e6e72;
+  --color-steel: #67676b;
   --color-stone: #d6d5d0;
   --color-paper: #f6f6f4;
   --color-signal: #ff5a1f;
+  /* Darker signal for orange text on light grounds: ink for small text (4.8:1), deep for large text (3.7:1). */
+  --color-signal-ink: #b93a08;
+  --color-signal-deep: #d9430b;
 
   /* Secondary greys used by the design */
   --color-ash: #8e8e93;
