@@ -281,8 +281,8 @@ function parallax(c: Conditions) {
     if (!img) return;
     gsap.fromTo(
       img,
-      { yPercent: -6, scale: 1.12 },
-      { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: true } },
+      { yPercent: -5, scale: 1.1 },
+      { yPercent: 5, scale: 1.1, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: true } },
     );
   });
 }

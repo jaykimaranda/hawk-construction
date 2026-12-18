@@ -23,7 +23,7 @@ const images = { 'office-vancouver': vancouver, 'office-kelowna': kelowna } as c
             src={images[o.image]}
             alt={`Hawk ${o.city} office`}
             sizes="(min-width: 1024px) 48vw, 100vw"
-            widths={[600, 1000, 1400]}
+            widths={[600, 1000, 1400, 2000]}
           />
           <div class="offices__body">
             <p class:list={['offices__kind', { 'offices__kind--primary': o.primary }]}>{o.kind}</p>

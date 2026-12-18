@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { IMAGE_QUALITY, srcWidths } from '../../lib/images';
 import Eyebrow from '../ui/Eyebrow.astro';
 import axonometric from '../../assets/images/process-axonometric.jpg';
 import { steps } from '../../data/site';
@@ -31,7 +32,8 @@ const { label } = Astro.props;
         class="process__drawing-img"
         src={axonometric}
         alt="Axonometric drawing of a building structure, floor by floor"
-        widths={[680, 1360].filter((w) => w <= axonometric.width)}
+        widths={srcWidths(axonometric, [680, 1360, 1800])}
+        quality={IMAGE_QUALITY}
         sizes="(min-width: 1024px) 50vw, 100vw"
         data-reveal-fade
       />

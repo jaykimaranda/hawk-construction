@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { IMAGE_QUALITY } from '../../lib/images';
 import SectionHeader from './SectionHeader.astro';
 
 /**
@@ -54,7 +55,8 @@ const hasPreview = rows.some((r) => r.image);
               class="service-list__preview-img"
               src={row.image}
               alt=""
-              widths={[480]}
+              widths={[480, 720]}
+              quality={IMAGE_QUALITY}
               sizes="240px"
               data-preview-img={i}
               loading="lazy"
