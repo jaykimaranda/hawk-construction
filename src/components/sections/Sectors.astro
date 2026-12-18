@@ -15,6 +15,7 @@ const { sectors } = Astro.props;
     label="(02) SECTORS"
     sublabel="WHO WE BUILD FOR"
     heading="Four kinds of client. One standard of finish."
+    align="end"
   />
   <ul class="sectors__list">
     {
@@ -51,7 +52,7 @@ const { sectors } = Astro.props;
       display: flex;
       flex-direction: column;
       gap: 80px;
-      padding: var(--spacing-section) var(--spacing-gutter);
+      padding: var(--spacing-section) var(--spacing-gutter) 0;
     }
     .sectors__list {
       display: grid;

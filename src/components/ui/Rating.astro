@@ -1,0 +1,43 @@
+---
+/**
+ * Three-dot rating followed by its words, from a value such as "●●○ Early estimate".
+ * Dots are drawn, because the web font subsets do not include the ● and ○ glyphs.
+ */
+interface Props {
+  value: string;
+  class?: string;
+}
+const { value, class: className } = Astro.props;
+const [marks = '', ...words] = value.split(' ');
+const filled = [...marks].filter((m) => m === '●').length;
+---
+
+<span class:list={['rating', className]}>
+  <span class="rating__dots" role="img" aria-label={`${filled} of 3`}>
+    {[0, 1, 2].map((i) => <span class:list={['rating__dot', { 'rating__dot--on': i < filled }]} />)}
+  </span>
+  <span>{words.join(' ')}</span>
+</span>
+
+<style>
+  @layer components {
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    .rating__dots {
+      display: inline-flex;
+      gap: 0.12em;
+    }
+    .rating__dot {
+      width: 0.62em;
+      height: 0.62em;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+    }
+    .rating__dot--on {
+      background: currentColor;
+    }
+  }
+</style>

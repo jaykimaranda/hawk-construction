@@ -44,25 +44,50 @@ const cells = [
     .spec-sheet__cell {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 24px 20px 28px 0;
-      border-top: 1px solid var(--color-graphite);
+      gap: 10px;
+      padding: 24px 20px;
+      border-left: 1px solid var(--color-stone);
+    }
+    .spec-sheet__cell:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .spec-sheet__cell:nth-child(n + 3) {
+      border-top: 1px solid var(--color-stone);
+    }
+    .spec-sheet__cell:nth-child(3),
+    .spec-sheet__cell:nth-child(5) {
+      @variant lg {
+        padding-left: 20px;
+        border-left: 1px solid var(--color-stone);
+      }
+    }
+    .spec-sheet__cell:nth-child(n + 3) {
+      @variant lg {
+        border-top: 0;
+      }
+    }
+    .spec-sheet__cell:last-child {
+      padding-right: 0;
     }
     .spec-sheet__label {
       color: var(--color-steel);
       font-family: var(--font-mono);
       font-size: 11px;
+      line-height: 14px;
       letter-spacing: 0.1em;
     }
     .spec-sheet__value {
       margin: 0;
       color: var(--color-graphite);
       font-size: 18px;
-      line-height: 24px;
+      font-weight: 500;
+      line-height: 22px;
     }
     .spec-sheet__value--mono {
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 17px;
+      font-weight: 400;
     }
   }
 </style>

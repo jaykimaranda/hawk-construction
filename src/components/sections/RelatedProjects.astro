@@ -62,8 +62,8 @@ const { heading, count, items } = Astro.props;
     .related-projects {
       display: flex;
       flex-direction: column;
-      gap: 64px;
-      padding: var(--spacing-section) var(--spacing-gutter);
+      gap: 56px;
+      padding: clamp(4.5rem, 9.722vw, 8.75rem) var(--spacing-gutter) 0;
     }
     .related-projects__header {
       display: flex;
@@ -80,9 +80,9 @@ const { heading, count, items } = Astro.props;
     .related-projects__heading {
       margin: 0;
       color: var(--color-graphite);
-      font-size: var(--text-section-sm);
+      font-size: var(--text-section);
       font-weight: 500;
-      line-height: 1.03;
+      line-height: 1;
       letter-spacing: -0.035em;
     }
     .related-projects__list {

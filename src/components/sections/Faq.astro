@@ -39,7 +39,7 @@ const { items } = Astro.props;
     .faq {
       display: grid;
       gap: 32px 24px;
-      padding: var(--spacing-section) var(--spacing-gutter);
+      padding: clamp(4.5rem, 9.722vw, 8.75rem) var(--spacing-gutter);
 
       @variant lg {
         grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);

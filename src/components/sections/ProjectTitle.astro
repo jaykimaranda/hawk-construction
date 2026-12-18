@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../ui/ArrowIcon.astro';
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { IMAGE_QUALITY, srcWidths } from '../../lib/images';
@@ -23,14 +24,14 @@ const pad = (n: number) => String(n).padStart(3, '0');
 <section class="project-title">
   <div class="project-title__crumbs">
     <p class="project-title__path" data-scramble>
-      <a href="/projects/">PROJECTS</a> / {p.sector.toUpperCase()} / {p.title.toUpperCase()}
+      <a href="/projects/">PROJECTS</a> / {p.sector.toUpperCase()} / <span class="project-title__current">{p.title.toUpperCase()}</span>
     </p>
     <p class="project-title__pager">
-      {prev ? <a href={`/projects/${prev.id}/`}>← PREV</a> : <span>← PREV</span>}
+      {prev ? <a href={`/projects/${prev.id}/`}><ArrowIcon direction="left" size={11} /> PREV</a> : <span><ArrowIcon direction="left" size={11} /> PREV</span>}
       <span class="project-title__position">
         {pad(position)} / {pad(total)}
       </span>
-      {next ? <a href={`/projects/${next.id}/`}>NEXT →</a> : <span>NEXT →</span>}
+      {next ? <a href={`/projects/${next.id}/`}>NEXT <ArrowIcon direction="right" size={11} /></a> : <span>NEXT <ArrowIcon direction="right" size={11} /></span>}
     </p>
   </div>
   <div class="project-title__head">
@@ -64,19 +65,18 @@ const pad = (n: number) => String(n).padStart(3, '0');
     .project-title {
       display: flex;
       flex-direction: column;
-      gap: 64px;
-      padding: clamp(7.5rem, 10vw, 9rem) var(--spacing-gutter) 64px;
+      gap: 56px;
+      padding: clamp(7.5rem, 10vw, 8.9rem) var(--spacing-gutter) 56px;
     }
     .project-title__crumbs {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--color-rule);
       color: var(--color-steel);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
+      line-height: 16px;
       letter-spacing: 0.08em;
     }
     .project-title__crumbs p {
@@ -89,9 +89,18 @@ const pad = (n: number) => String(n).padStart(3, '0');
     .project-title__crumbs a:hover {
       color: var(--color-signal);
     }
+    .project-title__pager > * {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7ch;
+    }
+    .project-title__current {
+      color: var(--color-graphite);
+    }
     .project-title__pager {
       display: flex;
-      gap: 20px;
+      gap: 1ch;
+      color: var(--color-graphite);
     }
     .project-title__position {
       color: var(--color-graphite);
@@ -116,14 +125,15 @@ const pad = (n: number) => String(n).padStart(3, '0');
       color: var(--color-graphite);
       font-size: var(--text-display-sm);
       font-weight: 500;
-      line-height: 0.92;
-      letter-spacing: -0.045em;
+      line-height: 0.895;
+      letter-spacing: -0.05em;
     }
     .project-title__summary {
       margin: 0;
       color: var(--color-iron);
       font-size: 19px;
-      line-height: 28px;
+      line-height: 29px;
+      padding-bottom: 8px;
     }
     .project-title__hero {
       position: relative;

@@ -16,12 +16,14 @@ const p = project.data;
   <a class="next-project__link" href={`/projects/${project.id}/`} data-next-project data-morph>
     <div class="next-project__panel">
       <p class="next-project__label">NEXT PROJECT</p>
-      <h2 class="next-project__title">{p.title}</h2>
-      <div class="next-project__bottom">
-        <p class="next-project__meta">{p.region} / {p.sector.toUpperCase()} / {p.year}</p>
-        <span class="next-project__circle" aria-hidden="true">
-          <ArrowIcon direction="right" />
-        </span>
+      <div class="next-project__body">
+        <h2 class="next-project__title">{p.title}</h2>
+        <div class="next-project__bottom">
+          <p class="next-project__meta">{p.region} / {p.sector.toUpperCase()} / {p.year}</p>
+          <span class="next-project__circle" aria-hidden="true">
+            <ArrowIcon direction="right" />
+          </span>
+        </div>
       </div>
     </div>
     <div class="next-project__media" transition:name={`project-${project.id}`}>
@@ -60,7 +62,7 @@ const p = project.data;
       flex-direction: column;
       justify-content: space-between;
       gap: 48px;
-      padding: var(--spacing-section-sm) var(--spacing-gutter);
+      padding: 64px var(--spacing-gutter) 48px;
       background: var(--color-graphite);
       transform-origin: left center;
       transition: transform 1s var(--ease-hawk);
@@ -70,29 +72,34 @@ const p = project.data;
     }
     .next-project__label {
       margin: 0;
-      color: var(--color-ash);
+      color: var(--color-mist);
       font-family: var(--font-mono);
       font-size: 13px;
       letter-spacing: 0.1em;
+    }
+    .next-project__body {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
     .next-project__title {
       margin: 0;
       font-size: var(--text-next);
       font-weight: 500;
-      line-height: 0.96;
-      letter-spacing: -0.04em;
+      line-height: 0.923;
+      letter-spacing: -0.045em;
     }
     .next-project__bottom {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
     }
     .next-project__meta {
       margin: 0;
       color: var(--color-mist);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
+      line-height: 16px;
       letter-spacing: 0.08em;
     }
     .next-project__circle {

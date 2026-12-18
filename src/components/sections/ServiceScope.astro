@@ -13,9 +13,9 @@ const letters = 'ABCDEF';
 <section class="service-scope">
   <div class="service-scope__labels">
     <Eyebrow>(01) WHAT'S INCLUDED</Eyebrow>
+    <p class="service-scope__intro">{intro}</p>
   </div>
   <div class="service-scope__body">
-    <p class="service-scope__intro" data-split>{intro}</p>
     <ol class="service-scope__list" data-stagger>
       {
         items.map((item, i) => (
@@ -42,24 +42,24 @@ const letters = 'ABCDEF';
         grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
       }
     }
-    .service-scope__body {
+    .service-scope__labels {
       display: flex;
       flex-direction: column;
-      gap: 56px;
+      gap: 28px;
     }
     .service-scope__intro {
+      max-width: 360px;
       margin: 0;
-      color: var(--color-graphite);
-      font-size: var(--text-brief);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      color: var(--color-iron);
+      font-size: 18px;
+      line-height: 28px;
     }
     .service-scope__list {
       display: grid;
-      gap: 0 24px;
       list-style: none;
       margin: 0;
       padding: 0;
+      border-top: 1px solid var(--color-graphite);
 
       @variant md {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -68,21 +68,34 @@ const letters = 'ABCDEF';
     .service-scope__item {
       display: flex;
       gap: 20px;
-      padding-block: 22px;
-      border-top: 1px solid var(--color-rule);
+      padding-block: 24px;
+      border-bottom: 1px solid var(--color-stone);
+    }
+    .service-scope__item:nth-child(even) {
+      @variant md {
+        padding-left: 24px;
+        border-left: 1px solid var(--color-stone);
+      }
+    }
+    .service-scope__item:nth-child(odd) {
+      @variant md {
+        padding-right: 24px;
+      }
     }
     .service-scope__letter {
-      width: 20px;
+      width: 40px;
       flex-shrink: 0;
+      padding-top: 4px;
       color: var(--color-signal);
       font-family: var(--font-mono);
-      font-size: 14px;
-      line-height: 26px;
+      font-size: 13px;
+      line-height: 16px;
     }
     .service-scope__text {
       color: var(--color-graphite);
-      font-size: 19px;
-      line-height: 26px;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 28px;
     }
   }
 </style>

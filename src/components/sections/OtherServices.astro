@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
 
 /** Row of the other four services: mono number, name and arrow. */
 interface Props {
@@ -9,6 +10,7 @@ const { services } = Astro.props;
 ---
 
 <nav class="other-services" aria-label="Other services">
+  <p class="other-services__label">OTHER SERVICES</p>
   <ul class="other-services__list">
     {
       services.map((s) => (
@@ -17,7 +19,7 @@ const { services } = Astro.props;
             <span class="other-services__number">{s.data.number}</span>
             <span class="other-services__name">{s.data.title}</span>
             <span class="other-services__arrow" aria-hidden="true">
-              →
+              <ArrowIcon direction="right" size={16} />
             </span>
           </a>
         </li>
@@ -31,7 +33,18 @@ const { services } = Astro.props;
 
   @layer components {
     .other-services {
-      padding: 0 var(--spacing-gutter) var(--spacing-section-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 0 var(--spacing-gutter) clamp(4rem, 8.333vw, 7.5rem);
+    }
+    .other-services__label {
+      margin: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.1em;
     }
     .other-services__list {
       display: grid;
@@ -45,11 +58,11 @@ const { services } = Astro.props;
       }
     }
     .other-services__item {
-      border-bottom: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-stone);
 
       @variant md {
         border-bottom: 0;
-        border-left: 1px solid var(--color-rule);
+        border-left: 1px solid var(--color-stone);
       }
     }
     .other-services__item:first-child {
@@ -59,9 +72,9 @@ const { services } = Astro.props;
     }
     .other-services__link {
       display: flex;
-      align-items: baseline;
-      gap: 14px;
-      padding: 28px 20px 28px 0;
+      align-items: center;
+      gap: 8px;
+      padding: 24px 20px 24px 0;
       color: var(--color-graphite);
       text-decoration: none;
 
@@ -76,14 +89,17 @@ const { services } = Astro.props;
       color: var(--color-steel);
       font-family: var(--font-mono);
       font-size: 13px;
+      line-height: 16px;
     }
     .other-services__name {
       flex: 1;
       font-size: 20px;
-      line-height: 26px;
+      font-weight: 500;
+      line-height: 24px;
       transition: color 0.4s var(--ease-hawk);
     }
     .other-services__arrow {
+      display: flex;
       transition: transform 0.6s var(--ease-hawk);
     }
     .other-services__link:hover .other-services__name {

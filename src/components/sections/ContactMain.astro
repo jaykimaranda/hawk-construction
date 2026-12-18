@@ -14,11 +14,13 @@ const rows = [
 
 <section class="contact-main">
   <div class="contact-main__intro">
-    <Eyebrow dot>CONTACT US · REPLY WITHIN 1 WORKING DAY</Eyebrow>
-    <h1 class="contact-main__title" data-split data-split-hero>Tell us about your site.</h1>
-    <p class="contact-main__text">
-      A project lead reads every enquiry. If we are not the right builder for it, we will tell you who is.
-    </p>
+    <div class="contact-main__lead">
+      <Eyebrow dot>CONTACT US · REPLY WITHIN 1 WORKING DAY</Eyebrow>
+      <h1 class="contact-main__title" data-split data-split-hero>Tell us about your site.</h1>
+      <p class="contact-main__text">
+        A project lead reads every enquiry. If we are not the right builder for it, we will tell you who is.
+      </p>
+    </div>
     <dl class="contact-main__rows" data-stagger>
       {
         rows.map((row) => (
@@ -41,54 +43,66 @@ const rows = [
   @layer components {
     .contact-main {
       display: grid;
-      gap: 64px 24px;
-      padding: clamp(8rem, 12vw, 11rem) var(--spacing-gutter) var(--spacing-section);
+      gap: 64px 96px;
+      align-items: start;
+      padding: clamp(8rem, 15.5vw, 14rem) var(--spacing-gutter) var(--spacing-section);
 
       @variant lg {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 600fr) minmax(0, 648fr);
       }
     }
     .contact-main__intro {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 72px;
+    }
+    .contact-main__lead {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
     }
     .contact-main__title {
       margin: 0;
       color: var(--color-graphite);
-      font-size: var(--text-display-sm);
+      font-size: var(--text-headline);
       font-weight: 500;
-      line-height: 0.92;
-      letter-spacing: -0.045em;
+      line-height: 0.906;
+      letter-spacing: -0.05em;
     }
     .contact-main__text {
-      max-width: 460px;
+      max-width: 480px;
       margin: 0;
       color: var(--color-iron);
       font-size: 19px;
-      line-height: 28px;
+      line-height: 29px;
     }
     .contact-main__rows {
-      margin: 16px 0 0;
+      margin: 0;
       border-top: 1px solid var(--color-graphite);
     }
     .contact-main__row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 24px;
-      padding-block: 18px;
-      border-bottom: 1px solid var(--color-rule);
+      align-items: baseline;
+      gap: 8px 0;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--color-stone);
     }
     .contact-main__label {
+      width: 200px;
+      flex-shrink: 0;
       color: var(--color-steel);
       font-family: var(--font-mono);
       font-size: 12px;
-      letter-spacing: 0.08em;
+      line-height: 16px;
+      letter-spacing: 0.1em;
     }
     .contact-main__value {
       margin: 0;
-      font-size: 18px;
+      font-size: clamp(20px, 1.667vw, 24px);
+      font-weight: 500;
+      line-height: 30px;
+      letter-spacing: -0.01em;
     }
     .contact-main__value a {
       color: var(--color-graphite);

@@ -16,7 +16,7 @@ const { tone = 'ink', size = 'md', dot = false, scramble = true, as: Tag = 'p', 
 ---
 
 <Tag class:list={['eyebrow', `eyebrow--tone-${tone}`, `eyebrow--size-${size}`, className]} {...rest}>
-  {dot && <span class="eyebrow__dot" aria-hidden="true">●</span>}
+  {dot && <span class="eyebrow__dot" aria-hidden="true"></span>}
   <span class="eyebrow__text" data-scramble={scramble ? '' : undefined}><slot /></span>
 </Tag>
 
@@ -50,8 +50,14 @@ const { tone = 'ink', size = 'md', dot = false, scramble = true, as: Tag = 'p', 
     .eyebrow--tone-signal {
       color: var(--color-signal);
     }
+    /* Drawn, not a ● glyph: the web font subsets do not include it. */
     .eyebrow__dot {
-      color: var(--color-signal);
+      align-self: center;
+      width: 0.62em;
+      height: 0.62em;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--color-signal);
     }
   }
 </style>

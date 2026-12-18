@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../ui/ArrowIcon.astro';
 import type { CollectionEntry } from 'astro:content';
 import Button from '../ui/Button.astro';
 import RevealImage from '../ui/RevealImage.astro';
@@ -17,14 +18,14 @@ const s = service.data;
 <section class="service-title">
   <div class="service-title__crumbs">
     <p data-scramble>
-      <a href="/services/">SERVICES</a> / {s.title.toUpperCase()}
+      <a href="/services/">SERVICES</a> / <span class="service-title__current">{(s.listTitle ?? s.title).toUpperCase()}</span>
     </p>
     <p class="service-title__pager">
-      {prev ? <a href={`/services/${prev.id}/`}>← PREV</a> : <span>← PREV</span>}
+      {prev ? <a href={`/services/${prev.id}/`}><ArrowIcon direction="left" size={11} /> PREV</a> : <span><ArrowIcon direction="left" size={11} /> PREV</span>}
       <span class="service-title__position">
         {s.number} / {String(total).padStart(2, '0')}
       </span>
-      {next ? <a href={`/services/${next.id}/`}>NEXT →</a> : <span>NEXT →</span>}
+      {next ? <a href={`/services/${next.id}/`}>NEXT <ArrowIcon direction="right" size={11} /></a> : <span>NEXT <ArrowIcon direction="right" size={11} /></span>}
     </p>
   </div>
   <div class="service-title__head">
@@ -57,18 +58,17 @@ const s = service.data;
       display: flex;
       flex-direction: column;
       gap: 64px;
-      padding: clamp(7.5rem, 10vw, 9rem) var(--spacing-gutter) 64px;
+      padding: clamp(7.5rem, 10vw, 8.9rem) var(--spacing-gutter) 80px;
     }
     .service-title__crumbs {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--color-rule);
       color: var(--color-steel);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
+      line-height: 16px;
       letter-spacing: 0.08em;
     }
     .service-title__crumbs p {
@@ -81,9 +81,18 @@ const s = service.data;
     .service-title__crumbs a:hover {
       color: var(--color-signal);
     }
+    .service-title__pager > * {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7ch;
+    }
+    .service-title__current {
+      color: var(--color-graphite);
+    }
     .service-title__pager {
       display: flex;
-      gap: 20px;
+      gap: 1ch;
+      color: var(--color-graphite);
     }
     .service-title__position {
       color: var(--color-graphite);
@@ -100,23 +109,23 @@ const s = service.data;
     .service-title__number {
       margin: 0;
       color: var(--color-signal);
-      font-size: var(--text-giant);
+      font-size: var(--text-mega);
       font-weight: 500;
-      line-height: 0.8;
+      line-height: 0.78;
       letter-spacing: -0.06em;
     }
     .service-title__main {
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      gap: 36px;
     }
     .service-title__heading {
       margin: 0;
       color: var(--color-graphite);
-      font-size: var(--text-display-sm);
+      font-size: var(--text-headline);
       font-weight: 500;
-      line-height: 0.92;
-      letter-spacing: -0.045em;
+      line-height: 0.906;
+      letter-spacing: -0.05em;
     }
     .service-title__row {
       position: relative;
@@ -141,7 +150,7 @@ const s = service.data;
       transform-origin: left center;
     }
     .service-title__summary {
-      max-width: 520px;
+      max-width: 480px;
       margin: 0;
       color: var(--color-iron);
       font-size: 20px;

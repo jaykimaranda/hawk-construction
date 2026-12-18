@@ -59,17 +59,17 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       </div>
       <div class="project-explorer__featured-scrim" aria-hidden="true"></div>
       <div class="project-explorer__featured-body">
-        <p class="project-explorer__featured-label">
-          <span class="project-explorer__dot">●</span> FEATURED / {f.sector.toUpperCase()}
-        </p>
-        <div class="project-explorer__featured-bottom">
+        <div class="project-explorer__featured-heading">
+          <p class="project-explorer__featured-label">
+            <span class="project-explorer__dot" aria-hidden="true"></span>FEATURED / {f.sector.toUpperCase()}
+          </p>
           <h2 class="project-explorer__featured-title">{f.title}</h2>
-          <dl class="project-explorer__featured-meta">
+        </div>
+        <dl class="project-explorer__featured-meta">
             <div><dt>LOCATION</dt><dd>{f.location}</dd></div>
             <div><dt>SCOPE</dt><dd>{f.scope ?? f.delivery}</dd></div>
             <div><dt>YEAR</dt><dd>{f.year}</dd></div>
-          </dl>
-        </div>
+        </dl>
       </div>
     </a>
   </article>
@@ -104,7 +104,7 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       display: flex;
       flex-direction: column;
       gap: 48px;
-      padding: 0 var(--spacing-gutter) var(--spacing-section);
+      padding: 0 var(--spacing-gutter) 120px;
     }
     .project-explorer__bar {
       display: flex;
@@ -112,6 +112,8 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-graphite);
     }
     .project-explorer__filters {
       display: flex;
@@ -129,9 +131,9 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       border: 1px solid var(--color-rule);
       color: var(--color-graphite);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 16px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
       transition:
         background-color 0.5s var(--ease-hawk),
@@ -146,18 +148,19 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       border-color: var(--color-graphite);
       color: #fff;
     }
-    .project-explorer__count {
-      color: var(--color-ash);
+    .project-explorer__filter .project-explorer__count {
+      margin-left: -0.4ch;
     }
     .project-explorer__views {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      line-height: 16px;
+      letter-spacing: 0.06em;
     }
     .project-explorer__view {
-      padding-bottom: 4px;
+      padding-bottom: 3px;
       color: var(--color-steel);
       text-decoration: none;
     }
@@ -168,6 +171,10 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
 
     .project-explorer__featured {
       position: relative;
+
+      @variant md {
+        margin-bottom: 48px;
+      }
     }
     .project-explorer__featured-link {
       position: relative;
@@ -205,47 +212,65 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(20px, 2.8vw, 40px);
-    }
-    .project-explorer__featured-label {
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      letter-spacing: 0.1em;
-    }
-    .project-explorer__dot {
-      color: var(--color-signal);
-    }
-    .project-explorer__featured-bottom {
-      display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
+      padding: clamp(20px, 2.8vw, 40px);
+    }
+    .project-explorer__featured-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .project-explorer__featured-label {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.1em;
+    }
+    .project-explorer__dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 12px;
+      border-radius: 50%;
+      background: var(--color-signal);
+      vertical-align: 1px;
     }
     .project-explorer__featured-title {
       margin: 0;
-      font-size: clamp(2.25rem, 8.889vw, 8rem);
+      font-size: clamp(2.25rem, 4.444vw, 4rem);
       font-weight: 500;
       line-height: 1;
       letter-spacing: -0.035em;
     }
     .project-explorer__featured-meta {
       display: flex;
-      gap: 40px;
       margin: 0;
+      border: 1px solid rgb(255 255 255 / 0.35);
       font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 18px;
-      letter-spacing: 0.08em;
+    }
+    .project-explorer__featured-meta > div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px;
+    }
+    .project-explorer__featured-meta > div + div {
+      border-left: 1px solid rgb(255 255 255 / 0.35);
     }
     .project-explorer__featured-meta dt {
-      color: rgb(255 255 255 / 0.6);
+      color: rgb(255 255 255 / 0.7);
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.1em;
     }
     .project-explorer__featured-meta dd {
-      margin: 4px 0 0;
+      margin: 0;
+      font-size: 13px;
+      line-height: 16px;
     }
 
     .project-explorer__grid {
@@ -254,7 +279,13 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
       align-items: start;
 
       @variant md {
-        grid-template-columns: minmax(0, 888fr) minmax(0, 432fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 96px;
+      }
+    }
+    .project-explorer__card--large {
+      @variant md {
+        grid-column: span 2;
       }
     }
     .project-explorer__card--drop:nth-child(4n + 2) {
@@ -270,6 +301,9 @@ const pattern = ['large', 'small', 'small', 'large'] as const;
     /* When filtering, drop the stagger so cards line up cleanly */
     .project-explorer--filtered .project-explorer__card--drop {
       padding-top: 0;
+    }
+    .project-explorer--filtered .project-explorer__card--large {
+      grid-column: auto;
     }
     .project-explorer--filtered .project-explorer__grid {
       @variant md {

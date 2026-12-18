@@ -60,7 +60,7 @@ import { nav, site } from '../../data/site';
     <p class="site-footer__fine">COR CERTIFIED · LICENSED GENERAL CONTRACTOR</p>
     <p class="site-footer__fine">
       MAINTAINED BY <a class="site-footer__credit" href={site.maintainedBy.href} rel="noopener" target="_blank"
-        >{site.maintainedBy.label.toUpperCase()} ↗</a
+        >{site.maintainedBy.label.toUpperCase()} <ArrowIcon size={9} /></a
       >
     </p>
   </div>
@@ -84,7 +84,7 @@ import { nav, site } from '../../data/site';
       grid-template-columns: repeat(2, minmax(0, 1fr));
 
       @variant lg {
-        grid-template-columns: 432fr 296fr 296fr 296fr;
+        grid-template-columns: minmax(0, 432fr) repeat(3, minmax(0, 280fr));
       }
     }
     .site-footer__brand {
