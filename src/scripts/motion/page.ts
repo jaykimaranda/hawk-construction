@@ -159,6 +159,27 @@ function splitHeadlines(c: Conditions) {
   });
 }
 
+/** Intro statement: every word starts grey and fills to graphite as you scroll through it. */
+function scrollFill(c: Conditions) {
+  if (c.reduced) return;
+  const root = getComputedStyle(document.documentElement);
+  const ink = root.getPropertyValue('--color-graphite').trim() || '#141517';
+  const grey = root.getPropertyValue('--color-rule').trim() || '#c4c3be';
+  $('[data-fill]').forEach((el) => {
+    const split = SplitText.create(el, { type: 'words', wordsClass: 'fill-word' });
+    gsap.fromTo(
+      split.words,
+      { color: grey },
+      {
+        color: ink,
+        ease: 'none',
+        stagger: 0.1,
+        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.5 },
+      },
+    );
+  });
+}
+
 /** 7. Images: clip-path reveal bottom→top with scale 1.1→1. */
 function revealImages(c: Conditions, galleryTween?: gsap.core.Tween) {
   $('[data-reveal="image"]').forEach((frame) => {
@@ -399,6 +420,7 @@ export function setupScroll(c: Conditions) {
   const galleryTween = gallery(c);
   processSteps(c);
   splitHeadlines(c);
+  scrollFill(c);
   revealImages(c, galleryTween);
   drawHairlines(c);
   countUp(c);

@@ -9,8 +9,10 @@ interface Props {
   lead: string;
   rest: string;
   link: { label: string; href: string };
+  /** Start the whole statement grey and fill it to graphite word by word as you scroll. */
+  fill?: boolean;
 }
-const { label, sublabel, lead, rest, link } = Astro.props;
+const { label, sublabel, lead, rest, link, fill = false } = Astro.props;
 ---
 
 <section class="intro">
@@ -22,7 +24,7 @@ const { label, sublabel, lead, rest, link } = Astro.props;
     <Eyebrow tone="muted">{sublabel}</Eyebrow>
   </div>
   <div class="intro__body">
-    <p class="intro__statement" data-split>
+    <p class="intro__statement" data-split={fill ? undefined : ''} data-fill={fill ? '' : undefined}>
       {lead} <span class="intro__muted">{rest}</span>
     </p>
     <TextLink href={link.href}>{link.label}</TextLink>
