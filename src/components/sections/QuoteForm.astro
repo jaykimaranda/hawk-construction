@@ -222,36 +222,60 @@ const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
       outline: 2px solid var(--color-signal);
       outline-offset: 2px;
     }
+    /* Budget: separate boxes in three columns on phones, one joined row from sm. */
     .quote-form__segments {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      border: 1px solid var(--color-rule);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+
+      @variant sm {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        border: 1px solid var(--color-rule);
+      }
     }
     .quote-form__segment span {
-      display: block;
-      padding: 14px 2px;
-      border-left: 1px solid var(--color-rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 12px 4px;
+      border: 1px solid var(--color-rule);
       color: var(--color-graphite);
       font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 16px;
+      font-size: 14px;
+      line-height: 20px;
       white-space: nowrap;
       text-align: center;
-      transition: background-color 0.4s var(--ease-hawk);
+      transition:
+        background-color 0.4s var(--ease-hawk),
+        border-color 0.4s var(--ease-hawk);
     }
     @variant sm {
       .quote-form__segment span {
-        padding-inline: 4px;
+        min-height: 48px;
+        padding: 12px 4px;
+        border-width: 0 0 0 1px;
         font-size: 13px;
+        line-height: 16px;
+      }
+      .quote-form__segment:first-child span {
+        border-left: 0;
       }
     }
-    .quote-form__segment:first-child span {
-      border-left: 0;
+    .quote-form__segment:hover span {
+      border-color: var(--color-graphite);
     }
     .quote-form__segment .quote-form__check:checked + span {
       background: var(--color-signal);
-      border-color: var(--color-rule);
+      border-color: var(--color-signal);
       color: var(--color-graphite);
+    }
+    @variant sm {
+      .quote-form__segment:hover span,
+      .quote-form__segment .quote-form__check:checked + span {
+        border-color: var(--color-rule);
+      }
     }
     .quote-form__upload {
       display: flex;
