@@ -1,0 +1,102 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import QuoteForm from './QuoteForm.astro';
+import { site } from '../../data/site';
+
+/** Contact page: intro and direct lines on the left, the quote form on the right. */
+const rows = [
+  { label: 'NEW PROJECTS', value: site.email, href: `mailto:${site.email}` },
+  { label: 'PHONE', value: site.phone, href: site.phoneHref },
+  { label: 'TRADES & SUPPLIERS', value: 'tenders@hawk.build', href: 'mailto:tenders@hawk.build' },
+  { label: 'CAREERS', value: 'jobs@hawk.build', href: 'mailto:jobs@hawk.build' },
+];
+---
+
+<section class="contact-main">
+  <div class="contact-main__intro">
+    <Eyebrow dot>CONTACT US · REPLY WITHIN 1 WORKING DAY</Eyebrow>
+    <h1 class="contact-main__title" data-split data-split-hero>Tell us about your site.</h1>
+    <p class="contact-main__text">
+      A project lead reads every enquiry. If we are not the right builder for it, we will tell you who is.
+    </p>
+    <dl class="contact-main__rows" data-stagger>
+      {
+        rows.map((row) => (
+          <div class="contact-main__row" data-stagger-item>
+            <dt class="contact-main__label">{row.label}</dt>
+            <dd class="contact-main__value">
+              <a href={row.href}>{row.value}</a>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <QuoteForm />
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .contact-main {
+      display: grid;
+      gap: 64px 24px;
+      padding: clamp(8rem, 12vw, 11rem) var(--spacing-gutter) var(--spacing-section);
+
+      @variant lg {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    .contact-main__intro {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .contact-main__title {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-display-sm);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+    .contact-main__text {
+      max-width: 460px;
+      margin: 0;
+      color: var(--color-iron);
+      font-size: 19px;
+      line-height: 28px;
+    }
+    .contact-main__rows {
+      margin: 16px 0 0;
+      border-top: 1px solid var(--color-graphite);
+    }
+    .contact-main__row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .contact-main__label {
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .contact-main__value {
+      margin: 0;
+      font-size: 18px;
+    }
+    .contact-main__value a {
+      color: var(--color-graphite);
+      text-decoration: none;
+      transition: color 0.4s var(--ease-hawk);
+    }
+    .contact-main__value a:hover {
+      color: var(--color-signal);
+    }
+  }
+</style>

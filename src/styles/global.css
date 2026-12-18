@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   HAWK design tokens (from the Paper file "Construction").
+   Brand colours live here once: change a value and the whole site follows.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Brand */
+  --color-concrete: #ebebe8;
+  --color-graphite: #141517;
+  --color-steel: #6e6e72;
+  --color-stone: #d6d5d0;
+  --color-paper: #f6f6f4;
+  --color-signal: #ff5a1f;
+
+  /* Secondary greys used by the design */
+  --color-ash: #8e8e93;
+  --color-mist: #a8a8ad;
+  --color-iron: #3a3b3e;
+  --color-slate: #4a4b4f;
+  --color-pebble: #b8b7b2;
+  --color-rule: #c4c3be;
+  --color-dash: #9a9994;
+  --color-fog: #d4d4d8;
+  --color-shadow: #202125;
+  --color-photo: #2a2b2d;
+
+  /* Layout */
+  --spacing-gutter: clamp(1.25rem, 3.333vw, 3rem);
+  --spacing-section: clamp(5rem, 11.111vw, 10rem);
+  --spacing-section-sm: clamp(4rem, 8.333vw, 7.5rem);
+  --breakpoint-3xl: 120rem;
+
+  /* Fluid type scale (desktop values match the 1440px artboards) */
+  --text-mega: clamp(7rem, 22.222vw, 20rem);
+  --text-giant: clamp(4rem, 13.889vw, 12.5rem);
+  --text-display: clamp(3.5rem, 11.667vw, 10.5rem);
+  --text-display-sm: clamp(3.25rem, 10.556vw, 9.5rem);
+  --text-headline: clamp(3rem, 8.889vw, 8rem);
+  --text-stat: clamp(3.5rem, 7.778vw, 7rem);
+  --text-next: clamp(3rem, 7.222vw, 6.5rem);
+  --text-section-xl: clamp(2.75rem, 6.667vw, 6rem);
+  --text-section: clamp(2.5rem, 5vw, 4.5rem);
+  --text-section-sm: clamp(2.25rem, 4.444vw, 4rem);
+  --text-row: clamp(2rem, 3.889vw, 3.5rem);
+  --text-lede: clamp(1.75rem, 3.611vw, 3.25rem);
+  --text-quote: clamp(1.625rem, 3.333vw, 3rem);
+  --text-brief: clamp(1.5rem, 2.778vw, 2.5rem);
+  --text-card: clamp(1.5rem, 2.222vw, 2rem);
+  --text-wordmark: clamp(6rem, 31.667vw, 28.5rem);
+
+  /* Motion */
+  --ease-hawk: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-base: 0.9s;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-concrete);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-graphite);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  /* Hide the custom cursor's native counterpart only when the custom one is live */
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .shell {
+    padding-inline: var(--spacing-gutter);
+  }
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    background: var(--color-signal);
+    color: var(--color-graphite);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* The first-visit loader is skipped for the rest of the session */
+html.is-returning [data-loader] {
+  display: none;
+}
+
+/* Lines produced by SplitText sit in a mask so they can slide up */
+.split-line-mask {
+  overflow: clip;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+}
+
+/* View transitions: keep the root still so the graphite panel does the work */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(*) {
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,305 @@
+---
+import Button from '../ui/Button.astro';
+
+/**
+ * "Request a quote" form. Fields draw an orange underline on focus.
+ * No backend yet: the motion script shows a progress then success state on submit.
+ */
+const types = ['New build', 'Design-build', 'Renovation', 'Seismic retrofit', 'Construction management'];
+const budgets = ['< 1M', '1–5M', '5–25M', '25–100M', '100M +'];
+---
+
+<form class="quote-form" data-quote-form novalidate>
+  <div class="quote-form__head">
+    <h2 class="quote-form__title">Request a quote</h2>
+    <p class="quote-form__no">FORM NO. 01 / 3 MINUTES</p>
+  </div>
+
+  <div class="quote-form__grid">
+    <label class="quote-form__field">
+      <span class="quote-form__label">FULL NAME</span>
+      <input class="quote-form__input" type="text" name="name" autocomplete="name" required />
+      <span class="quote-form__line" aria-hidden="true"></span>
+    </label>
+    <label class="quote-form__field">
+      <span class="quote-form__label">COMPANY (OPTIONAL)</span>
+      <input class="quote-form__input" type="text" name="company" autocomplete="organization" placeholder="Organisation or practice" />
+      <span class="quote-form__line" aria-hidden="true"></span>
+    </label>
+    <label class="quote-form__field">
+      <span class="quote-form__label">EMAIL</span>
+      <input class="quote-form__input" type="email" name="email" autocomplete="email" placeholder="name@company.com" required />
+      <span class="quote-form__line" aria-hidden="true"></span>
+    </label>
+    <label class="quote-form__field">
+      <span class="quote-form__label">PHONE</span>
+      <input class="quote-form__input" type="tel" name="phone" autocomplete="tel" placeholder="(000) 000 0000" />
+      <span class="quote-form__line" aria-hidden="true"></span>
+    </label>
+  </div>
+
+  <fieldset class="quote-form__group">
+    <legend class="quote-form__label">PROJECT TYPE</legend>
+    <div class="quote-form__chips">
+      {
+        types.map((t, i) => (
+          <label class="quote-form__chip">
+            <input class="quote-form__check" type="checkbox" name="type" value={t} checked={i === 0} />
+            <span>{t}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="quote-form__group">
+    <legend class="quote-form__label">ESTIMATED BUDGET (CAD)</legend>
+    <div class="quote-form__segments">
+      {
+        budgets.map((b, i) => (
+          <label class="quote-form__segment">
+            <input class="quote-form__check" type="radio" name="budget" value={b} checked={i === 2} />
+            <span>{b}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <label class="quote-form__field">
+    <span class="quote-form__label">TELL US ABOUT THE SITE</span>
+    <textarea
+      class="quote-form__input quote-form__input--area"
+      name="message"
+      rows="4"
+      placeholder="Address, size, what's there now, and when you'd like to start."></textarea>
+    <span class="quote-form__line" aria-hidden="true"></span>
+  </label>
+
+  <label class="quote-form__upload">
+    <input class="quote-form__file" type="file" name="drawings" accept=".pdf,.dwg" multiple />
+    <span>Attach drawings or a site plan (PDF, DWG, up to 50 MB)</span>
+  </label>
+
+  <div class="quote-form__footer">
+    <p class="quote-form__note">We only use your details to reply to this enquiry.</p>
+    <div class="quote-form__submit-wrap">
+      <Button type="submit" size="lg" class="quote-form__submit" data-quote-submit>Send enquiry</Button>
+      <span class="quote-form__progress" data-quote-progress aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="quote-form__status" data-quote-status role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: clamp(24px, 2.8vw, 40px);
+      background: var(--color-paper);
+      border: 1px solid var(--color-stone);
+    }
+    .quote-form__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .quote-form__title {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 36px;
+      letter-spacing: -0.02em;
+    }
+    .quote-form__no,
+    .quote-form__label {
+      margin: 0;
+      padding: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.1em;
+    }
+    .quote-form__grid {
+      display: grid;
+      gap: 28px 24px;
+
+      @variant sm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .quote-form__field {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quote-form__input {
+      width: 100%;
+      padding: 6px 0 12px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--color-rule);
+      border-radius: 0;
+      color: var(--color-graphite);
+      font: inherit;
+      font-size: 18px;
+      line-height: 24px;
+      outline: none;
+    }
+    .quote-form__input::placeholder {
+      color: var(--color-ash);
+    }
+    .quote-form__input--area {
+      resize: vertical;
+    }
+    .quote-form__line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--color-signal);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.8s var(--ease-hawk);
+    }
+    .quote-form__input:focus ~ .quote-form__line {
+      transform: scaleX(1);
+    }
+    .quote-form__group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .quote-form__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quote-form__chip,
+    .quote-form__segment {
+      position: relative;
+      cursor: pointer;
+    }
+    .quote-form__check {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .quote-form__chip span {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--color-rule);
+      color: var(--color-graphite);
+      font-size: 15px;
+      line-height: 20px;
+      transition:
+        background-color 0.4s var(--ease-hawk),
+        color 0.4s var(--ease-hawk),
+        border-color 0.4s var(--ease-hawk);
+    }
+    .quote-form__chip:hover span {
+      border-color: var(--color-graphite);
+    }
+    .quote-form__check:checked + span {
+      background: var(--color-graphite);
+      border-color: var(--color-graphite);
+      color: #fff;
+    }
+    .quote-form__check:focus-visible + span {
+      outline: 2px solid var(--color-signal);
+      outline-offset: 2px;
+    }
+    .quote-form__segments {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--color-rule);
+    }
+    .quote-form__segment span {
+      display: block;
+      padding: 12px 4px;
+      border-left: 1px solid var(--color-rule);
+      color: var(--color-graphite);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: center;
+      transition: background-color 0.4s var(--ease-hawk);
+    }
+    .quote-form__segment:first-child span {
+      border-left: 0;
+    }
+    .quote-form__segment .quote-form__check:checked + span {
+      background: var(--color-signal);
+      border-color: var(--color-rule);
+      color: var(--color-graphite);
+    }
+    .quote-form__upload {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      border: 1px dashed var(--color-dash);
+      color: var(--color-slate);
+      font-size: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.4s var(--ease-hawk);
+    }
+    .quote-form__upload:hover {
+      border-color: var(--color-graphite);
+    }
+    .quote-form__file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .quote-form__footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .quote-form__note {
+      margin: 0;
+      color: var(--color-steel);
+      font-size: 14px;
+    }
+    .quote-form__submit-wrap {
+      position: relative;
+    }
+    .quote-form__progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2px;
+      background: var(--color-graphite);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .quote-form__status {
+      margin: 0;
+      color: var(--color-graphite);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+    .quote-form__status:empty {
+      display: none;
+    }
+  }
+</style>

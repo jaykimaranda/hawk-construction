@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+/** Row of the other four services: mono number, name and arrow. */
+interface Props {
+  services: CollectionEntry<'services'>[];
+}
+const { services } = Astro.props;
+---
+
+<nav class="other-services" aria-label="Other services">
+  <ul class="other-services__list">
+    {
+      services.map((s) => (
+        <li class="other-services__item">
+          <a class="other-services__link" href={`/services/${s.id}/`}>
+            <span class="other-services__number">{s.data.number}</span>
+            <span class="other-services__name">{s.data.title}</span>
+            <span class="other-services__arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .other-services {
+      padding: 0 var(--spacing-gutter) var(--spacing-section-sm);
+    }
+    .other-services__list {
+      display: grid;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--color-graphite);
+
+      @variant md {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .other-services__item {
+      border-bottom: 1px solid var(--color-rule);
+
+      @variant md {
+        border-bottom: 0;
+        border-left: 1px solid var(--color-rule);
+      }
+    }
+    .other-services__item:first-child {
+      @variant md {
+        border-left: 0;
+      }
+    }
+    .other-services__link {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 28px 20px 28px 0;
+      color: var(--color-graphite);
+      text-decoration: none;
+
+      @variant md {
+        padding-left: 20px;
+      }
+    }
+    .other-services__item:first-child .other-services__link {
+      padding-left: 0;
+    }
+    .other-services__number {
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .other-services__name {
+      flex: 1;
+      font-size: 20px;
+      line-height: 26px;
+      transition: color 0.4s var(--ease-hawk);
+    }
+    .other-services__arrow {
+      transition: transform 0.6s var(--ease-hawk);
+    }
+    .other-services__link:hover .other-services__name {
+      color: var(--color-signal);
+    }
+    .other-services__link:hover .other-services__arrow {
+      transform: translateX(4px);
+    }
+  }
+</style>

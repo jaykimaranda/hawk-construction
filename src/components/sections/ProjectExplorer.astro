@@ -1,0 +1,285 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import ProjectCard from '../ui/ProjectCard.astro';
+
+/**
+ * Projects page: sector filters, the featured project and the card grid.
+ * Filtering runs in the motion script with a FLIP reflow (data-filter / data-sector).
+ */
+interface Props {
+  featured: CollectionEntry<'projects'>;
+  projects: CollectionEntry<'projects'>[]; // grid cards in display order
+  sectors: CollectionEntry<'sectors'>[];
+  total: number;
+}
+const { featured, projects, sectors, total } = Astro.props;
+const f = featured.data;
+const pattern = ['large', 'small', 'small', 'large'] as const;
+---
+
+<section class="project-explorer" data-explorer>
+  <div class="project-explorer__bar">
+    <ul class="project-explorer__filters" aria-label="Filter projects by sector">
+      <li>
+        <button class="project-explorer__filter project-explorer__filter--active" type="button" data-filter="all" aria-pressed="true">
+          ALL <span class="project-explorer__count">{total}</span>
+        </button>
+      </li>
+      {
+        sectors.map((s) => (
+          <li>
+            <button class="project-explorer__filter" type="button" data-filter={s.data.name} aria-pressed="false">
+              {s.data.name.toUpperCase()} <span class="project-explorer__count">{s.data.count}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="project-explorer__views">
+      <span class="project-explorer__view project-explorer__view--active">GRID</span>
+      <a class="project-explorer__view" href="#index">LIST</a>
+    </div>
+  </div>
+
+  <article class="project-explorer__featured" data-sector={f.sector} data-flip-item data-cursor="view">
+    <a class="project-explorer__featured-link" href={`/projects/${featured.id}/`} data-morph>
+      <div class="project-explorer__featured-media" data-reveal="image" transition:name={`project-${featured.id}`}>
+        <Image
+          class="project-explorer__featured-img"
+          src={f.image}
+          alt={f.imageAlt}
+          widths={[800, 1400, 2000].filter((w) => w <= f.image.width)}
+          sizes="100vw"
+          loading="eager"
+          data-reveal-img
+        />
+      </div>
+      <div class="project-explorer__featured-scrim" aria-hidden="true"></div>
+      <div class="project-explorer__featured-body">
+        <p class="project-explorer__featured-label">
+          <span class="project-explorer__dot">●</span> FEATURED / {f.sector.toUpperCase()}
+        </p>
+        <div class="project-explorer__featured-bottom">
+          <h2 class="project-explorer__featured-title">{f.title}</h2>
+          <dl class="project-explorer__featured-meta">
+            <div><dt>LOCATION</dt><dd>{f.location}</dd></div>
+            <div><dt>SCOPE</dt><dd>{f.scope ?? f.delivery}</dd></div>
+            <div><dt>YEAR</dt><dd>{f.year}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </a>
+  </article>
+
+  <div class="project-explorer__grid" data-flip-grid>
+    {
+      projects.map((project, i) => {
+        const size = pattern[i % 4];
+        return (
+          <ProjectCard
+            project={project}
+            size={size}
+            class:list={[
+              'project-explorer__card',
+              `project-explorer__card--${size}`,
+              { 'project-explorer__card--drop': size === 'small' },
+            ]}
+            data-flip-item
+          />
+        );
+      })
+    }
+  </div>
+  <p class="project-explorer__empty" data-filter-empty hidden>More projects in this sector are listed in the index below.</p>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .project-explorer {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding: 0 var(--spacing-gutter) var(--spacing-section);
+    }
+    .project-explorer__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .project-explorer__filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .project-explorer__filter {
+      display: inline-flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: transparent;
+      border: 1px solid var(--color-rule);
+      color: var(--color-graphite);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition:
+        background-color 0.5s var(--ease-hawk),
+        color 0.5s var(--ease-hawk),
+        border-color 0.5s var(--ease-hawk);
+    }
+    .project-explorer__filter:hover {
+      border-color: var(--color-graphite);
+    }
+    .project-explorer__filter--active {
+      background: var(--color-graphite);
+      border-color: var(--color-graphite);
+      color: #fff;
+    }
+    .project-explorer__count {
+      color: var(--color-ash);
+    }
+    .project-explorer__views {
+      display: flex;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .project-explorer__view {
+      padding-bottom: 4px;
+      color: var(--color-steel);
+      text-decoration: none;
+    }
+    .project-explorer__view--active {
+      color: var(--color-graphite);
+      border-bottom: 1.5px solid var(--color-signal);
+    }
+
+    .project-explorer__featured {
+      position: relative;
+    }
+    .project-explorer__featured-link {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+
+      @variant md {
+        aspect-ratio: 1344 / 760;
+      }
+      overflow: hidden;
+      color: #fff;
+      text-decoration: none;
+    }
+    .project-explorer__featured-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-photo);
+    }
+    .project-explorer__featured-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 1.2s var(--ease-hawk);
+    }
+    .project-explorer__featured-link:hover .project-explorer__featured-img {
+      scale: 1.04;
+    }
+    .project-explorer__featured-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(20 21 23 / 0.35) 0%, rgb(20 21 23 / 0) 35%, rgb(20 21 23 / 0.75) 100%);
+    }
+    .project-explorer__featured-body {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(20px, 2.8vw, 40px);
+    }
+    .project-explorer__featured-label {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .project-explorer__dot {
+      color: var(--color-signal);
+    }
+    .project-explorer__featured-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .project-explorer__featured-title {
+      margin: 0;
+      font-size: clamp(2.25rem, 8.889vw, 8rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    .project-explorer__featured-meta {
+      display: flex;
+      gap: 40px;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0.08em;
+    }
+    .project-explorer__featured-meta dt {
+      color: rgb(255 255 255 / 0.6);
+    }
+    .project-explorer__featured-meta dd {
+      margin: 4px 0 0;
+    }
+
+    .project-explorer__grid {
+      display: grid;
+      gap: 64px 24px;
+      align-items: start;
+
+      @variant md {
+        grid-template-columns: minmax(0, 888fr) minmax(0, 432fr);
+      }
+    }
+    .project-explorer__card--drop:nth-child(4n + 2) {
+      @variant md {
+        padding-top: 220px;
+      }
+    }
+    .project-explorer__card--drop:nth-child(4n + 3) {
+      @variant md {
+        padding-top: 120px;
+      }
+    }
+    /* When filtering, drop the stagger so cards line up cleanly */
+    .project-explorer--filtered .project-explorer__card--drop {
+      padding-top: 0;
+    }
+    .project-explorer--filtered .project-explorer__grid {
+      @variant md {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .project-explorer__empty {
+      margin: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+/**
+ * Project gallery. On large screens the section pins and the strip scrolls sideways.
+ * On small screens (and with reduced motion) it is a normal stacked list.
+ */
+interface Props {
+  items: { image: ImageMetadata; alt: string; caption: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="project-gallery" data-gallery aria-label="Project photographs">
+  <div class="project-gallery__track" data-gallery-track>
+    {
+      items.map((item, i) => (
+        <figure class:list={['project-gallery__item', `project-gallery__item--${i === 0 ? 'portrait' : i === items.length - 1 ? 'wide' : 'landscape'}`]}>
+          <div class="project-gallery__frame" data-reveal="image">
+            <Image
+              class="project-gallery__img"
+              src={item.image}
+              alt={item.alt}
+              widths={[600, 1000, 1400, 2000].filter((w) => w <= item.image.width)}
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              loading="lazy"
+              data-reveal-img
+            />
+          </div>
+          <figcaption class="project-gallery__caption">{item.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .project-gallery {
+      overflow: hidden;
+      padding: 0 0 var(--spacing-section);
+    }
+    .project-gallery__track {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding-inline: var(--spacing-gutter);
+
+      @variant lg {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 24px;
+        width: max-content;
+      }
+    }
+    .project-gallery__item {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 0;
+    }
+    .project-gallery__frame {
+      overflow: hidden;
+      background: var(--color-photo);
+    }
+    .project-gallery__item--portrait .project-gallery__frame {
+      aspect-ratio: 540 / 720;
+
+      @variant lg {
+        height: min(720px, 72vh);
+      }
+    }
+    .project-gallery__item--landscape .project-gallery__frame {
+      aspect-ratio: 780 / 540;
+
+      @variant lg {
+        height: min(540px, 54vh);
+      }
+    }
+    .project-gallery__item--wide .project-gallery__frame {
+      aspect-ratio: 1344 / 680;
+
+      @variant lg {
+        height: min(680px, 68vh);
+      }
+    }
+    .project-gallery__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .project-gallery__caption {
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+  }
+</style>

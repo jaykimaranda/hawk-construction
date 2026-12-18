@@ -1,0 +1,52 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Intro from '../components/sections/Intro.astro';
+import StatsBand from '../components/sections/StatsBand.astro';
+import FeaturedWork from '../components/sections/FeaturedWork.astro';
+import ServiceList from '../components/sections/ServiceList.astro';
+import Process from '../components/sections/Process.astro';
+import Proof from '../components/sections/Proof.astro';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import hero from '../assets/images/sentinel-arts-hall.jpg';
+import { stats } from '../data/site';
+import { getProjectsById, getServiceRows, PROJECT_TOTAL } from '../lib/content';
+
+const featured = await getProjectsById(['cedar-yard-offices', 'fraser-crossing', 'ridge-house', 'northgate-public-library']);
+const serviceRows = await getServiceRows();
+const testimonial = (await getEntry('testimonials', 'northgate'))!;
+---
+
+<BaseLayout headerTone="light">
+  <PageHero
+    image={hero}
+    alt="Sentinel Arts Hall, a concrete and glass performing arts hall at dusk"
+    eyebrow="General contractor · Vancouver · Since 1987"
+    lines={['Built to', 'outlast us.']}
+    text="We build civic, commercial and residential buildings in concrete, steel and timber, and we stay on site until the last bolt is right."
+    meta={[
+      { label: 'PROJECT', value: 'Sentinel Arts Hall' },
+      { label: 'AREA', value: '148,000 ft²' },
+      { label: 'COMPLETED', value: '2025' },
+    ]}
+  />
+  <Intro
+    label="(01) WHO WE ARE"
+    sublabel="DRAWING NO. 001.00 / SCALE 1:1"
+    lead="Three generations of builders, one rule:"
+    rest="if the drawing says it, the building does it. We plan with the architect, price with the owner and pour with our own crews, so nothing is lost between the page and the site."
+    link={{ label: 'Our story', href: '/about/' }}
+  />
+  <StatsBand items={stats} />
+  <FeaturedWork label="(02) SELECTED WORK" heading="Work that holds up." projects={featured} total={PROJECT_TOTAL} />
+  <ServiceList
+    label="(03) WHAT WE DO"
+    sublabel="FIVE DISCIPLINES, ONE CREW"
+    heading="From the first drawing to the final handover, under one roof."
+    rows={serviceRows}
+  />
+  <Process label="(04) HOW WE BUILD" />
+  <Proof label="(05) IN THEIR WORDS" testimonial={testimonial} />
+  <ClosingCta label="(06) START A PROJECT" lines={['Let’s build', 'what’s next.']} />
+</BaseLayout>

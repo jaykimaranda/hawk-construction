@@ -1,0 +1,54 @@
+---
+/** The bordered drawing-style title block: PROJECT / AREA / COMPLETED. Sits on photos. */
+interface Props {
+  items: { label: string; value: string }[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+
+<dl class:list={['title-block', className]}>
+  {
+    items.map((item) => (
+      <div class="title-block__cell">
+        <dt class="title-block__label">{item.label}</dt>
+        <dd class="title-block__value">{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  @layer components {
+    .title-block {
+      display: flex;
+      flex-wrap: wrap;
+      border: 1px solid rgb(255 255 255 / 0.35);
+      color: #fff;
+      font-family: var(--font-mono);
+      margin: 0;
+    }
+    .title-block__cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px;
+      border-right: 1px solid rgb(255 255 255 / 0.35);
+    }
+    .title-block__cell:last-child {
+      border-right: 0;
+    }
+    .title-block__label {
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.1em;
+      color: rgb(255 255 255 / 0.7);
+    }
+    .title-block__value {
+      margin: 0;
+      font-size: 13px;
+      line-height: 16px;
+      letter-spacing: 0.04em;
+    }
+  }
+</style>

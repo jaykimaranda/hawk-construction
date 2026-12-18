@@ -1,0 +1,83 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import TextLink from '../ui/TextLink.astro';
+
+/** Drawing-sheet intro: vertical grid lines, a numbered label and a large two-tone statement. */
+interface Props {
+  label: string;
+  sublabel: string;
+  lead: string;
+  rest: string;
+  link: { label: string; href: string };
+}
+const { label, sublabel, lead, rest, link } = Astro.props;
+---
+
+<section class="intro">
+  <div class="intro__grid" aria-hidden="true">
+    {Array.from({ length: 7 }).map(() => <span class="intro__line" data-hairline-v />)}
+  </div>
+  <div class="intro__labels">
+    <Eyebrow>{label}</Eyebrow>
+    <Eyebrow tone="muted">{sublabel}</Eyebrow>
+  </div>
+  <div class="intro__body">
+    <p class="intro__statement" data-split>
+      {lead} <span class="intro__muted">{rest}</span>
+    </p>
+    <TextLink href={link.href}>{link.label}</TextLink>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .intro {
+      position: relative;
+      display: grid;
+      gap: 40px 24px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .intro__grid {
+      position: absolute;
+      inset: 0 var(--spacing-gutter);
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .intro__line {
+      width: 1px;
+      height: 100%;
+      background: rgb(20 21 23 / 0.09);
+      transform-origin: top center;
+    }
+    .intro__labels {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .intro__body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 48px;
+    }
+    .intro__statement {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-lede);
+      line-height: 1.154;
+      letter-spacing: -0.025em;
+    }
+    .intro__muted {
+      color: var(--color-steel);
+    }
+  }
+</style>

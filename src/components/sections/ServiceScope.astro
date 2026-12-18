@@ -1,0 +1,88 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+
+/** "(01) WHAT'S INCLUDED": intro and a lettered A–F list in two columns. */
+interface Props {
+  intro: string;
+  items: string[];
+}
+const { intro, items } = Astro.props;
+const letters = 'ABCDEF';
+---
+
+<section class="service-scope">
+  <div class="service-scope__labels">
+    <Eyebrow>(01) WHAT'S INCLUDED</Eyebrow>
+  </div>
+  <div class="service-scope__body">
+    <p class="service-scope__intro" data-split>{intro}</p>
+    <ol class="service-scope__list" data-stagger>
+      {
+        items.map((item, i) => (
+          <li class="service-scope__item" data-stagger-item>
+            <span class="service-scope__letter">{letters[i]}</span>
+            <span class="service-scope__text">{item}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .service-scope {
+      display: grid;
+      gap: 32px 24px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .service-scope__body {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .service-scope__intro {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-brief);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .service-scope__list {
+      display: grid;
+      gap: 0 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @variant md {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .service-scope__item {
+      display: flex;
+      gap: 20px;
+      padding-block: 22px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .service-scope__letter {
+      width: 20px;
+      flex-shrink: 0;
+      color: var(--color-signal);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 26px;
+    }
+    .service-scope__text {
+      color: var(--color-graphite);
+      font-size: 19px;
+      line-height: 26px;
+    }
+  }
+</style>

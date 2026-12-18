@@ -1,0 +1,116 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import { compare } from '../../data/site';
+
+/** "(02) IS IT RIGHT FOR YOU?": delivery-model table, this service's column highlighted. Rows stagger in. */
+interface Props {
+  heading: string;
+  highlight?: 'gc' | 'db' | 'cm';
+}
+const { heading, highlight } = Astro.props;
+---
+
+<section class="compare-table">
+  <div class="compare-table__header">
+    <Eyebrow tone="light">(02) IS IT RIGHT FOR YOU?</Eyebrow>
+    <h2 class="compare-table__heading" data-split>{heading}</h2>
+  </div>
+  <div class="compare-table__scroll">
+    <table class="compare-table__table">
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr-only">Question</span></th>
+          {
+            compare.columns.map((c) => (
+              <th scope="col" class:list={{ 'compare-table__hl': c.key === highlight }}>
+                {c.label}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody data-compare>
+        {
+          compare.rows.map((row) => (
+            <tr class="compare-table__row" data-compare-row>
+              <th scope="row">{row.label}</th>
+              {compare.columns.map((c) => (
+                <td class:list={{ 'compare-table__hl': c.key === highlight }}>{row[c.key]}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .compare-table {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+      background: var(--color-graphite);
+      color: #fff;
+    }
+    .compare-table__header {
+      display: grid;
+      gap: 28px 24px;
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .compare-table__heading {
+      margin: 0;
+      font-size: var(--text-section-sm);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+    }
+    .compare-table__scroll {
+      overflow-x: auto;
+    }
+    .compare-table__table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .compare-table__table thead th {
+      padding: 0 16px 16px 0;
+      border-bottom: 1px solid rgb(255 255 255 / 0.3);
+      color: var(--color-ash);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+    }
+    .compare-table__table thead th.compare-table__hl {
+      color: var(--color-signal);
+    }
+    .compare-table__table tbody th {
+      width: 34%;
+      padding: 24px 16px 24px 0;
+      border-bottom: 1px solid rgb(255 255 255 / 0.15);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 26px;
+    }
+    .compare-table__table td {
+      padding: 24px 16px 24px 0;
+      border-bottom: 1px solid rgb(255 255 255 / 0.15);
+      color: var(--color-mist);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .compare-table__table td.compare-table__hl {
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+</style>

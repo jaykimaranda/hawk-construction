@@ -1,0 +1,108 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionHeader from './SectionHeader.astro';
+import RevealImage from '../ui/RevealImage.astro';
+
+/** About page leadership: four portrait cards. */
+interface Props {
+  people: CollectionEntry<'team'>[];
+}
+const { people } = Astro.props;
+---
+
+<section class="leadership" id="leadership">
+  <SectionHeader
+    label="(03) LEADERSHIP"
+    sublabel="EVERY ONE OF THEM STARTED ON SITE"
+    heading="The people who answer when you call."
+  />
+  <ul class="leadership__list">
+    {
+      people.map((person) => (
+        <li class="leadership__card">
+          <RevealImage
+            class="leadership__photo"
+            src={person.data.photo}
+            alt={person.data.photoAlt}
+            sizes="(min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
+            widths={[400, 700]}
+          />
+          <div class="leadership__caption">
+            <span class="leadership__rule" data-hairline aria-hidden="true" />
+            <h3 class="leadership__name">{person.data.name}</h3>
+            <p class="leadership__role" data-scramble>
+              {person.data.role}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .leadership {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+    }
+    .leadership__list {
+      display: grid;
+      gap: 48px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @variant sm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @variant lg {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .leadership__card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .leadership__photo {
+      aspect-ratio: 318 / 420;
+    }
+    .leadership__caption {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+    }
+    .leadership__rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--color-graphite);
+      transform-origin: left center;
+    }
+    .leadership__name {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 28px;
+      letter-spacing: -0.01em;
+    }
+    .leadership__role {
+      margin: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.08em;
+    }
+  }
+</style>

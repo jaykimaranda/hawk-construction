@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="Page not found">
+  <section class="min-h-[80vh] flex flex-col justify-end gap-10 px-gutter pt-40 pb-section-sm">
+    <Eyebrow dot>ERROR 404 · NOT ON THE DRAWINGS</Eyebrow>
+    <h1 class="m-0 text-display-sm font-medium leading-[0.92] tracking-[-0.045em]" data-split data-split-hero>
+      This page<br />was never built.
+    </h1>
+    <div class="flex flex-wrap gap-3">
+      <Button href="/" variant="graphite" size="lg">Back to home</Button>
+      <Button href="/projects/" variant="outline" size="lg">See our projects</Button>
+    </div>
+  </section>
+</BaseLayout>

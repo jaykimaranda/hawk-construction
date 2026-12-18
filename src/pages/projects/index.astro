@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectExplorer from '../../components/sections/ProjectExplorer.astro';
+import ProjectIndex from '../../components/sections/ProjectIndex.astro';
+import ClosingCta from '../../components/sections/ClosingCta.astro';
+import { getProjects, getSectors, PROJECT_TOTAL } from '../../lib/content';
+
+const projects = await getProjects();
+const featured = projects.find((p) => p.data.featured)!;
+const gridOrder = ['cedar-yard-offices', 'fraser-crossing', 'ridge-house', 'northgate-public-library'];
+const grid = gridOrder.map((id) => projects.find((p) => p.id === id)!).filter(Boolean);
+const sectors = await getSectors();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Libraries, offices, bridges and homes across British Columbia, built by Hawk's own crews."
+>
+  <section class="pt-[clamp(8rem,12vw,11rem)] pb-16 px-gutter grid gap-8 lg:grid-cols-[minmax(0,888fr)_minmax(0,432fr)] lg:gap-6 items-end">
+    <h1 class="m-0 text-giant font-medium leading-[0.9] tracking-[-0.05em] text-graphite whitespace-nowrap" data-split data-split-hero>
+      Projects<span class="font-mono text-signal text-[clamp(1.5rem,2.8vw,2.5rem)] tracking-normal align-top">{' '}({PROJECT_TOTAL})</span>
+    </h1>
+    <p class="m-0 text-[19px] leading-7 text-iron max-w-[432px]">
+      Libraries, offices, bridges and homes across British Columbia. Every one built by our own crews, every one still standing straight.
+    </p>
+  </section>
+  <ProjectExplorer featured={featured} projects={grid} sectors={sectors} total={PROJECT_TOTAL} />
+  <ProjectIndex projects={projects} />
+  <ClosingCta label="(NEXT) YOUR PROJECT" lines={['Number 025', 'could be yours.']} />
+</BaseLayout>

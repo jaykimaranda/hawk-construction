@@ -1,0 +1,154 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '../ui/Button.astro';
+import RevealImage from '../ui/RevealImage.astro';
+
+/** Service detail top: breadcrumb, big signal number, title, summary + CTA, then the hero photo. */
+interface Props {
+  service: CollectionEntry<'services'>;
+  prev?: CollectionEntry<'services'>;
+  next?: CollectionEntry<'services'>;
+  total: number;
+}
+const { service, prev, next, total } = Astro.props;
+const s = service.data;
+---
+
+<section class="service-title">
+  <div class="service-title__crumbs">
+    <p data-scramble>
+      <a href="/services/">SERVICES</a> / {s.title.toUpperCase()}
+    </p>
+    <p class="service-title__pager">
+      {prev ? <a href={`/services/${prev.id}/`}>← PREV</a> : <span>← PREV</span>}
+      <span class="service-title__position">
+        {s.number} / {String(total).padStart(2, '0')}
+      </span>
+      {next ? <a href={`/services/${next.id}/`}>NEXT →</a> : <span>NEXT →</span>}
+    </p>
+  </div>
+  <div class="service-title__head">
+    <p class="service-title__number" aria-hidden="true">{s.number}</p>
+    <div class="service-title__main">
+      <h1 class="service-title__heading" data-split data-split-hero>{s.title}</h1>
+      <div class="service-title__row">
+        <span class="service-title__rule" data-hairline aria-hidden="true"></span>
+        <p class="service-title__summary">{s.summary}</p>
+        <Button href="/contact/" variant="graphite" size="lg">Price my project</Button>
+      </div>
+    </div>
+  </div>
+</section>
+<RevealImage
+  class="service-title__hero"
+  src={s.image}
+  alt={s.imageAlt}
+  sizes="100vw"
+  widths={[800, 1400, 2000, 2400]}
+  priority
+  parallax
+/>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .service-title {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: clamp(7.5rem, 10vw, 9rem) var(--spacing-gutter) 64px;
+    }
+    .service-title__crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-rule);
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .service-title__crumbs p {
+      margin: 0;
+    }
+    .service-title__crumbs a {
+      color: var(--color-graphite);
+      text-decoration: none;
+    }
+    .service-title__crumbs a:hover {
+      color: var(--color-signal);
+    }
+    .service-title__pager {
+      display: flex;
+      gap: 20px;
+    }
+    .service-title__position {
+      color: var(--color-graphite);
+    }
+    .service-title__head {
+      display: grid;
+      gap: 24px;
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+        align-items: end;
+      }
+    }
+    .service-title__number {
+      margin: 0;
+      color: var(--color-signal);
+      font-size: var(--text-giant);
+      font-weight: 500;
+      line-height: 0.8;
+      letter-spacing: -0.06em;
+    }
+    .service-title__main {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .service-title__heading {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-display-sm);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+    .service-title__row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 24px;
+
+      @variant md {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .service-title__rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--color-graphite);
+      transform-origin: left center;
+    }
+    .service-title__summary {
+      max-width: 520px;
+      margin: 0;
+      color: var(--color-iron);
+      font-size: 20px;
+      line-height: 30px;
+    }
+    .service-title__hero {
+      height: clamp(360px, 50vw, 720px);
+    }
+  }
+</style>

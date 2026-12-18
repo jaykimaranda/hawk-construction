@@ -1,0 +1,118 @@
+---
+import { nav, site } from '../../data/site';
+
+/** Full-screen overlay menu. Links reveal with a stagger (see scripts/motion/menu.ts). */
+const path = Astro.url.pathname;
+---
+
+<div class="menu-overlay" id="menu-overlay" data-menu aria-hidden="true">
+  <div class="menu-overlay__panel" data-menu-panel></div>
+  <nav class="menu-overlay__nav" aria-label="Menu">
+    <ol class="menu-overlay__list">
+      <li class="menu-overlay__item">
+        <a class="menu-overlay__link" href="/" data-menu-link tabindex="-1">
+          <span class="menu-overlay__index">00</span><span class="menu-overlay__label">Home</span>
+        </a>
+      </li>
+      {
+        nav.map((item, i) => (
+          <li class="menu-overlay__item">
+            <a
+              class="menu-overlay__link"
+              href={item.href}
+              data-menu-link
+              tabindex="-1"
+              aria-current={path.startsWith(item.href) ? 'page' : undefined}
+            >
+              <span class="menu-overlay__index">{String(i + 1).padStart(2, '0')}</span>
+              <span class="menu-overlay__label">{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <div class="menu-overlay__meta" data-menu-meta>
+    <a class="menu-overlay__contact" href={site.phoneHref} tabindex="-1">{site.phone}</a>
+    <a class="menu-overlay__contact" href={`mailto:${site.email}`} tabindex="-1">{site.email}</a>
+  </div>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 48px;
+      padding: 120px var(--spacing-gutter) 40px;
+      color: #fff;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .menu-overlay--open {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .menu-overlay__panel {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-graphite);
+      transform: translateY(-100%);
+    }
+    .menu-overlay__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgb(255 255 255 / 0.2);
+    }
+    .menu-overlay__item {
+      overflow: clip;
+      border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    }
+    .menu-overlay__link {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding-block: 14px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .menu-overlay__link[aria-current='page'] {
+      color: var(--color-signal);
+    }
+    .menu-overlay__index {
+      width: 40px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--color-ash);
+    }
+    .menu-overlay__label {
+      display: inline-block;
+      font-size: clamp(2.75rem, 9vw, 6rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .menu-overlay__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .menu-overlay__contact {
+      color: var(--color-mist);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+  }
+</style>

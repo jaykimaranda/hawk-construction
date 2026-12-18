@@ -1,0 +1,152 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { clients } from '../../data/site';
+
+/** Client quote plus the row of client names. */
+interface Props {
+  label: string;
+  testimonial: CollectionEntry<'testimonials'>;
+}
+const { label, testimonial } = Astro.props;
+const t = testimonial.data;
+---
+
+<section class="proof">
+  <div class="proof__quote">
+    <Eyebrow class="proof__label">{label}</Eyebrow>
+    <figure class="proof__figure">
+      <blockquote class="proof__text" data-split>{t.quote}</blockquote>
+      <figcaption class="proof__credit">
+        <span class="proof__dash" aria-hidden="true"></span>
+        <span class="proof__who">
+          {t.name}<br /><span class="proof__role">{t.role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="proof__clients">
+    <Eyebrow tone="muted" size="sm">TRUSTED BY OWNERS, CITIES AND ARCHITECTS</Eyebrow>
+    <ul class="proof__logos" data-stagger>
+      {
+        clients.map((c) => (
+          <li class="proof__logo" data-stagger-item>
+            <span class:list={['proof__logo-name', `proof__logo-name--${c.style}`]}>{c.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .proof {
+      display: flex;
+      flex-direction: column;
+      gap: 120px;
+      padding: var(--spacing-section) var(--spacing-gutter) var(--spacing-section-sm);
+      background: var(--color-paper);
+    }
+    .proof__quote {
+      display: grid;
+      gap: 32px 24px;
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .proof__figure {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin: 0;
+    }
+    .proof__text {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-quote);
+      line-height: 1.167;
+      letter-spacing: -0.025em;
+    }
+    .proof__credit {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .proof__dash {
+      width: 40px;
+      height: 1px;
+      flex-shrink: 0;
+      background: var(--color-graphite);
+    }
+    .proof__who {
+      color: var(--color-graphite);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      letter-spacing: 0.08em;
+    }
+    .proof__role {
+      color: var(--color-steel);
+    }
+    .proof__clients {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .proof__logos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--color-stone);
+      border-bottom: 1px solid var(--color-stone);
+
+      @variant md {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    .proof__logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-block: 36px;
+      border-left: 1px solid var(--color-stone);
+      color: var(--color-iron);
+      text-align: center;
+    }
+    .proof__logo:first-child {
+      border-left: 0;
+    }
+    .proof__logo-name--caps {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .proof__logo-name--italic {
+      font-size: 26px;
+      font-style: italic;
+      letter-spacing: -0.02em;
+    }
+    .proof__logo-name--mono {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .proof__logo-name--heavy {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .proof__logo-name--wide {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import Logo from '../ui/Logo.astro';
+/** Graphite panel that wipes across the screen between pages. */
+---
+
+<div class="page-transition" data-page-transition aria-hidden="true" transition:persist="page-transition">
+  <div class="page-transition__panel" data-page-transition-panel>
+    <Logo markOnly class="page-transition__mark" />
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .page-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+    }
+    .page-transition__panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-graphite);
+      color: #fff;
+      transform: translateX(-101%);
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+/** Small dot that follows the pointer and grows to "View" over project cards. */
+---
+
+<div class="cursor" data-cursor-el aria-hidden="true" transition:persist="cursor">
+  <div class="cursor__dot" data-cursor-dot>
+    <span class="cursor__label" data-cursor-label>View</span>
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 95;
+      pointer-events: none;
+      display: none;
+    }
+    .cursor--active {
+      display: block;
+    }
+    .cursor__dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 88px;
+      height: 88px;
+      margin: -44px 0 0 -44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--color-graphite);
+      color: #fff;
+      transform: scale(0.1);
+      box-shadow: 0 0 0 6px rgb(255 255 255 / 0.9);
+    }
+    .cursor__label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+  }
+</style>

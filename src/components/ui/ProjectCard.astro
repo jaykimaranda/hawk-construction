@@ -1,0 +1,145 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import RevealImage from './RevealImage.astro';
+
+/**
+ * Project card. On hover the image zooms and the metadata slides up.
+ * The image carries a view-transition name so it morphs into the detail hero.
+ */
+interface Props {
+  project: CollectionEntry<'projects'>;
+  size?: 'large' | 'small' | 'third';
+  class?: string;
+  [key: string]: unknown;
+}
+const { project, size = 'large', class: className, ...rest } = Astro.props;
+const p = project.data;
+const href = p.hasPage ? `/projects/${project.id}/` : undefined;
+const Tag = href ? 'a' : 'div';
+const metaLines =
+  size === 'large'
+    ? [`${p.region} / ${p.sector.toUpperCase()}`, `${p.material ? `${p.material} / ` : ''}${p.year}`]
+    : [`${p.region} / ${p.sector.toUpperCase()} / ${p.year}`];
+---
+
+<article
+  class:list={['project-card', `project-card--${size}`, className]}
+  data-sector={p.sector}
+  data-cursor={href ? 'view' : undefined}
+  {...rest}
+>
+  <Tag class="project-card__link group" href={href} data-morph={href ? '' : undefined}>
+    <RevealImage
+      class="project-card__media"
+      src={p.image}
+      alt={p.imageAlt}
+      sizes={size === 'large' ? '(min-width: 1024px) 62vw, 100vw' : '(min-width: 1024px) 30vw, 100vw'}
+      transitionName={href ? `project-${project.id}` : undefined}
+      zoom={Boolean(href)}
+    />
+    <div class="project-card__caption">
+      <h3 class="project-card__title">{p.title}</h3>
+      <p class="project-card__meta">
+        <span class="project-card__meta-inner">
+          {metaLines.map((line, i) => (i > 0 ? [<br />, line] : line))}
+        </span>
+      </p>
+    </div>
+  </Tag>
+</article>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .project-card {
+      position: relative;
+    }
+    .project-card__link {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .project-card__media {
+      aspect-ratio: 432 / 576;
+    }
+    .project-card--large .project-card__media {
+      aspect-ratio: 888 / 640;
+    }
+    .project-card--third .project-card__media {
+      aspect-ratio: 432 / 320;
+    }
+
+    .project-card__caption {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .project-card--large .project-card__caption {
+      @variant md {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+      }
+    }
+    .project-card__title {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-card);
+      font-weight: 500;
+      line-height: 1.125;
+      letter-spacing: -0.02em;
+    }
+    .project-card--third .project-card__title {
+      font-size: 24px;
+      line-height: 30px;
+      letter-spacing: -0.01em;
+    }
+    .project-card__meta {
+      margin: 0;
+      overflow: clip;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: 0.08em;
+    }
+    .project-card--large .project-card__meta {
+      @variant md {
+        text-align: right;
+      }
+    }
+    .project-card__meta-inner {
+      display: block;
+      transition:
+        transform 0.8s var(--ease-hawk),
+        color 0.8s var(--ease-hawk);
+    }
+    .project-card__link:hover .project-card__meta-inner {
+      color: var(--color-graphite);
+      animation: project-card-meta 0.8s var(--ease-hawk);
+    }
+    @keyframes project-card-meta {
+      0% {
+        transform: translateY(0);
+      }
+      49% {
+        transform: translateY(-110%);
+      }
+      50% {
+        transform: translateY(110%);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card__link:hover .project-card__meta-inner {
+        animation: none;
+      }
+    }
+  }
+</style>

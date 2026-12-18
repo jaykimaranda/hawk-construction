@@ -1,0 +1,133 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+
+/** "Next project" panel: graphite half with the title, image half. The panel scales up on hover. */
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const p = project.data;
+---
+
+<section class="next-project">
+  <a class="next-project__link" href={`/projects/${project.id}/`} data-next-project data-morph>
+    <div class="next-project__panel">
+      <p class="next-project__label">NEXT PROJECT</p>
+      <h2 class="next-project__title">{p.title}</h2>
+      <div class="next-project__bottom">
+        <p class="next-project__meta">{p.region} / {p.sector.toUpperCase()} / {p.year}</p>
+        <span class="next-project__circle" aria-hidden="true">
+          <ArrowIcon direction="right" />
+        </span>
+      </div>
+    </div>
+    <div class="next-project__media" transition:name={`project-${project.id}`}>
+      <Image
+        class="next-project__img"
+        src={p.image}
+        alt=""
+        widths={[720, 1200].filter((w) => w <= p.image.width)}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        loading="lazy"
+      />
+    </div>
+  </a>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .next-project {
+      overflow: hidden;
+    }
+    .next-project__link {
+      display: grid;
+      color: #fff;
+      text-decoration: none;
+
+      @variant md {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 560px;
+      }
+    }
+    .next-project__panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+      padding: var(--spacing-section-sm) var(--spacing-gutter);
+      background: var(--color-graphite);
+      transform-origin: left center;
+      transition: transform 1s var(--ease-hawk);
+    }
+    .next-project__link:hover .next-project__panel {
+      transform: scale(1.03);
+    }
+    .next-project__label {
+      margin: 0;
+      color: var(--color-ash);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .next-project__title {
+      margin: 0;
+      font-size: var(--text-next);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    .next-project__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .next-project__meta {
+      margin: 0;
+      color: var(--color-mist);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .next-project__circle {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--color-signal);
+      color: var(--color-graphite);
+      transition: transform 0.8s var(--ease-hawk);
+    }
+    .next-project__link:hover .next-project__circle {
+      transform: translateX(6px);
+    }
+    .next-project__media {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      background: var(--color-photo);
+    }
+    .next-project__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 1.2s var(--ease-hawk);
+    }
+    .next-project__link:hover .next-project__img {
+      scale: 1.08;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .next-project__link:hover .next-project__img {
+        scale: 1;
+      }
+    }
+  }
+</style>

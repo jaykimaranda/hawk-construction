@@ -1,0 +1,70 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+
+/** "(01) THE BRIEF": a large lede and the two body paragraphs from the Markdown file. */
+interface Props {
+  number: string;
+  lede?: string;
+}
+const { number, lede } = Astro.props;
+---
+
+<section class="project-brief">
+  <div class="project-brief__labels">
+    <Eyebrow>(01) THE BRIEF</Eyebrow>
+    <Eyebrow tone="muted">DRAWING NO. {number}.01</Eyebrow>
+  </div>
+  <div class="project-brief__body">
+    {lede && <p class="project-brief__lede" data-split>{lede}</p>}
+    <div class="project-brief__prose">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .project-brief {
+      display: grid;
+      gap: 32px 24px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .project-brief__labels {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .project-brief__body {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .project-brief__lede {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-brief);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .project-brief__prose {
+      display: grid;
+      gap: 24px;
+      color: var(--color-slate);
+      font-size: 18px;
+      line-height: 28px;
+
+      @variant md {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .project-brief__prose :global(p) {
+      margin: 0;
+    }
+  }
+</style>

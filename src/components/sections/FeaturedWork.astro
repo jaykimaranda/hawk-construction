@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Eyebrow from '../ui/Eyebrow.astro';
+import TextLink from '../ui/TextLink.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+
+/** Home "Selected work": two asymmetric rows of project cards (large + small, small + large). */
+interface Props {
+  label: string;
+  heading: string;
+  projects: CollectionEntry<'projects'>[]; // four, in display order
+  total: number;
+}
+const { label, heading, projects, total } = Astro.props;
+const [a, b, c, d] = projects;
+---
+
+<section class="featured-work">
+  <div class="featured-work__header">
+    <div class="featured-work__titles">
+      <Eyebrow>{label}</Eyebrow>
+      <h2 class="featured-work__heading" data-split>{heading}</h2>
+    </div>
+    <TextLink href="/projects/" class="featured-work__all">All projects ({total})</TextLink>
+  </div>
+  <div class="featured-work__row">
+    {a && <ProjectCard project={a} size="large" class="featured-work__card featured-work__card--wide" />}
+    {b && <ProjectCard project={b} size="small" class="featured-work__card featured-work__card--drop-lg" />}
+  </div>
+  <div class="featured-work__row">
+    {c && <ProjectCard project={c} size="small" class="featured-work__card featured-work__card--drop-md" />}
+    {d && <ProjectCard project={d} size="large" class="featured-work__card featured-work__card--wide" />}
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .featured-work {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: 0 var(--spacing-gutter) var(--spacing-section);
+    }
+    .featured-work__header {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+
+      @variant md {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .featured-work__titles {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .featured-work__heading {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-section-xl);
+      font-weight: 500;
+      line-height: 0.958;
+      letter-spacing: -0.04em;
+    }
+    .featured-work__all {
+      padding-bottom: 8px;
+    }
+    .featured-work__row {
+      display: grid;
+      gap: 64px 24px;
+      align-items: start;
+
+      @variant md {
+        grid-template-columns: minmax(0, 888fr) minmax(0, 432fr);
+      }
+    }
+    .featured-work__row:nth-of-type(3) {
+      @variant md {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .featured-work__card--drop-lg {
+      @variant md {
+        padding-top: 220px;
+      }
+    }
+    .featured-work__card--drop-md {
+      @variant md {
+        padding-top: 120px;
+      }
+    }
+  }
+</style>

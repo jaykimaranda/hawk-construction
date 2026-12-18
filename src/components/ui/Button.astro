@@ -1,0 +1,165 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+
+/**
+ * Button with a label-roll hover (text slides up, a copy slides in)
+ * and a fill that grows from the left.
+ */
+interface Props {
+  href?: string;
+  variant?: 'signal' | 'graphite' | 'outline' | 'outline-light';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: 'diagonal' | 'right' | 'none';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const {
+  href,
+  variant = 'signal',
+  size = 'md',
+  icon = 'diagonal',
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
+const Tag = href ? 'a' : 'button';
+const label = await Astro.slots.render('default');
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={['button', `button--${variant}`, `button--size-${size}`, className]}
+  {...rest}
+>
+  <span class="button__fill" aria-hidden="true"></span>
+  <span class="button__label">
+    <span class="button__roll">
+      <span class="button__text" set:html={label} />
+      <span class="button__text" aria-hidden="true" set:html={label} />
+    </span>
+  </span>
+  {icon !== 'none' && <ArrowIcon class="button__icon" direction={icon} />}
+</Tag>
+
+<style>
+  @layer components {
+    .button {
+      --button-bg: var(--color-signal);
+      --button-ink: var(--color-graphite);
+      --button-fill: var(--color-graphite);
+      --button-ink-hover: #fff;
+      --button-border: transparent;
+
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      background: var(--button-bg);
+      color: var(--button-ink);
+      border: 1.5px solid var(--button-border);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.6s var(--ease-hawk);
+    }
+    .button:hover,
+    .button:focus-visible {
+      color: var(--button-ink-hover);
+    }
+
+    .button--signal {
+      border-width: 0;
+    }
+    .button--graphite {
+      --button-bg: var(--color-graphite);
+      --button-ink: #fff;
+      --button-fill: var(--color-signal);
+      --button-ink-hover: var(--color-graphite);
+      border-width: 0;
+    }
+    .button--outline {
+      --button-bg: transparent;
+      --button-ink: var(--color-graphite);
+      --button-border: var(--color-graphite);
+      --button-fill: var(--color-graphite);
+      --button-ink-hover: #fff;
+    }
+    .button--outline-light {
+      --button-bg: transparent;
+      --button-ink: #fff;
+      --button-border: rgb(255 255 255 / 0.6);
+      --button-fill: #fff;
+      --button-ink-hover: var(--color-graphite);
+    }
+
+    .button--size-sm {
+      padding: 14px 22px;
+      font-size: 15px;
+      line-height: 18px;
+    }
+    .button--size-md {
+      padding: 16px 24px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .button--size-lg {
+      padding: 20px 28px;
+      font-size: 17px;
+      line-height: 22px;
+    }
+
+    .button__fill {
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      background: var(--button-fill);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.8s var(--ease-hawk);
+    }
+    .button:hover .button__fill,
+    .button:focus-visible .button__fill {
+      transform: scaleX(1);
+    }
+
+    .button__label {
+      display: block;
+      overflow: hidden;
+      height: 1lh;
+    }
+    .button__roll {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.7s var(--ease-hawk);
+    }
+    .button__text {
+      display: block;
+    }
+    .button:hover .button__roll,
+    .button:focus-visible .button__roll {
+      transform: translateY(-50%);
+    }
+
+    .button__icon {
+      transition: transform 0.7s var(--ease-hawk);
+    }
+    .button:hover .button__icon {
+      transform: translate(2px, -2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button,
+      .button__fill,
+      .button__roll,
+      .button__icon {
+        transition-duration: 0.01s;
+      }
+    }
+  }
+</style>

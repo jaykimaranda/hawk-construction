@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionHeader from './SectionHeader.astro';
+import RevealImage from '../ui/RevealImage.astro';
+
+/** Services page: four sector tiles with photo, name and project count. */
+interface Props {
+  sectors: CollectionEntry<'sectors'>[];
+}
+const { sectors } = Astro.props;
+---
+
+<section class="sectors">
+  <SectionHeader
+    label="(02) SECTORS"
+    sublabel="WHO WE BUILD FOR"
+    heading="Four kinds of client. One standard of finish."
+  />
+  <ul class="sectors__list">
+    {
+      sectors.map((s) => (
+        <li class="sectors__tile">
+          <a class="sectors__link group" href={`/projects/?sector=${s.data.name.toLowerCase()}`}>
+            {s.data.image && (
+              <RevealImage
+                class="sectors__photo"
+                src={s.data.image}
+                alt={s.data.imageAlt ?? ''}
+                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
+                widths={[400, 700]}
+                zoom
+              />
+            )}
+            <div class="sectors__caption">
+              <h3 class="sectors__name">{s.data.name}</h3>
+              <p class="sectors__count">{s.data.count} PROJECTS</p>
+            </div>
+            {s.data.text && <p class="sectors__text">{s.data.text}</p>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .sectors {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+    }
+    .sectors__list {
+      display: grid;
+      gap: 48px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @variant sm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @variant lg {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .sectors__link {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .sectors__photo {
+      aspect-ratio: 318 / 420;
+    }
+    .sectors__caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 4px;
+    }
+    .sectors__name {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 32px;
+      letter-spacing: -0.02em;
+    }
+    .sectors__count {
+      margin: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .sectors__text {
+      margin: 0;
+      color: var(--color-slate);
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

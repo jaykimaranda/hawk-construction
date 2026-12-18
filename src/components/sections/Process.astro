@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from '../ui/Eyebrow.astro';
+import axonometric from '../../assets/images/process-axonometric.jpg';
+import { steps } from '../../data/site';
+
+/**
+ * "How we build": heading, axonometric drawing and five steps.
+ * On large screens the section pins and each step lights up along a progress line.
+ */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<section class="process" data-process>
+  <div class="process__top">
+    <div class="process__intro">
+      <div class="process__titles">
+        <Eyebrow>{label}</Eyebrow>
+        <h2 class="process__heading" data-split>Five steps. No surprises.</h2>
+      </div>
+      <p class="process__text">
+        Every Hawk project runs on the same method. You see the cost before we commit, the schedule before we start, and
+        the site every week until handover.
+      </p>
+    </div>
+    <figure class="process__drawing">
+      <Image
+        class="process__drawing-img"
+        src={axonometric}
+        alt="Axonometric drawing of a building structure, floor by floor"
+        widths={[680, 1360].filter((w) => w <= axonometric.width)}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        data-reveal-fade
+      />
+      <figcaption class="process__fig process__fig--top" data-scramble>FIG. 04 — STRUCTURAL SEQUENCE</figcaption>
+      <p class="process__fig process__fig--bottom" aria-hidden="true">X 49.2827 / Y -123.1207</p>
+    </figure>
+  </div>
+
+  <div class="process__track">
+    <span class="process__progress" data-process-progress aria-hidden="true"></span>
+    <ol class="process__steps">
+      {
+        steps.map((step, i) => (
+          <li class:list={['process__step', { 'process__step--active': i === 0 }]} data-process-step>
+            <p class="process__step-number">STEP {String(i + 1).padStart(2, '0')}</p>
+            <div class="process__step-body">
+              <h3 class="process__step-title">{step.title}</h3>
+              <p class="process__step-text">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .process {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+    }
+    .process__top {
+      display: grid;
+      gap: 48px 24px;
+
+      @variant lg {
+        grid-template-columns: minmax(0, 540fr) minmax(0, 780fr);
+      }
+    }
+    .process__intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .process__titles {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .process__heading {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-section);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    .process__text {
+      max-width: 420px;
+      margin: 0;
+      color: var(--color-iron);
+      font-size: 19px;
+      line-height: 29px;
+    }
+    .process__drawing {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      aspect-ratio: 780 / 560;
+      overflow: clip;
+      background: var(--color-paper);
+      border: 1px solid var(--color-stone);
+    }
+    .process__drawing-img {
+      width: 87%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+    .process__fig {
+      position: absolute;
+      margin: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.1em;
+    }
+    .process__fig--top {
+      left: 20px;
+      top: 18px;
+    }
+    .process__fig--bottom {
+      right: 20px;
+      bottom: 18px;
+    }
+
+    .process__track {
+      position: relative;
+    }
+    .process__progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 1;
+      height: 2px;
+      background: var(--color-signal);
+      transform: scaleX(0.2);
+      transform-origin: left center;
+    }
+    .process__steps {
+      display: grid;
+      gap: 40px 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @variant md {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    .process__step {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding: 20px 24px 0 0;
+      border-top: 1px solid var(--color-graphite);
+    }
+    .process__step-number {
+      margin: 0;
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 16px;
+      letter-spacing: 0.08em;
+      transition: color 0.5s var(--ease-hawk);
+    }
+    .process__step--active .process__step-number {
+      color: var(--color-signal);
+    }
+    .process__step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.5s var(--ease-hawk);
+    }
+    .process__step-title {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 28px;
+      letter-spacing: -0.01em;
+    }
+    .process__step-text {
+      margin: 0;
+      color: var(--color-slate);
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

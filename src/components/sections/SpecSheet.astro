@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+/** Project facts as a six-cell drawing-sheet table; rows stagger in. */
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const p = Astro.props.project.data;
+const cells = [
+  { label: 'CLIENT', value: p.client },
+  { label: 'LOCATION', value: p.location },
+  { label: 'DELIVERY', value: p.delivery },
+  { label: p.designerLabel.toUpperCase(), value: p.designer },
+  { label: 'AREA', value: p.area, mono: true },
+  { label: 'DURATION', value: p.duration, mono: true },
+].filter((c) => c.value);
+---
+
+<dl class="spec-sheet" data-spec>
+  {
+    cells.map((c) => (
+      <div class="spec-sheet__cell" data-spec-row>
+        <dt class="spec-sheet__label">{c.label}</dt>
+        <dd class:list={['spec-sheet__value', { 'spec-sheet__value--mono': c.mono }]}>{c.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .spec-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0 var(--spacing-gutter);
+      border-bottom: 1px solid var(--color-graphite);
+
+      @variant lg {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    .spec-sheet__cell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px 20px 28px 0;
+      border-top: 1px solid var(--color-graphite);
+    }
+    .spec-sheet__label {
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .spec-sheet__value {
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .spec-sheet__value--mono {
+      font-family: var(--font-mono);
+      font-size: 16px;
+    }
+  }
+</style>

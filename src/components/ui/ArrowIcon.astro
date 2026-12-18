@@ -1,0 +1,29 @@
+---
+/** Diagonal (↗) or right (→) arrow drawn from the design's 14px icons. Uses currentColor. */
+interface Props {
+  direction?: 'diagonal' | 'right';
+  size?: number;
+  class?: string;
+}
+const { direction = 'diagonal', size = 14, class: className } = Astro.props;
+const d = direction === 'diagonal' ? 'M2 12L12 2M12 2H4M12 2V10' : 'M1 7H13M13 7L8 2M13 7L8 12';
+---
+
+<svg
+  class:list={['arrow-icon', `arrow-icon--${direction}`, className]}
+  width={size}
+  height={size}
+  viewBox="0 0 14 14"
+  aria-hidden="true"
+>
+  <path d={d} fill="none" stroke="currentColor" stroke-width="1.6"></path>
+</svg>
+
+<style>
+  @layer components {
+    .arrow-icon {
+      display: inline-block;
+      flex-shrink: 0;
+    }
+  }
+</style>

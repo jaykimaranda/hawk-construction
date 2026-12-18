@@ -1,0 +1,49 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import ServiceList from '../../components/sections/ServiceList.astro';
+import Sectors from '../../components/sections/Sectors.astro';
+import Process from '../../components/sections/Process.astro';
+import Proof from '../../components/sections/Proof.astro';
+import ClosingCta from '../../components/sections/ClosingCta.astro';
+import hero from '../../assets/images/services-hero.jpg';
+import { getSectors, getServiceRows } from '../../lib/content';
+
+const rows = await getServiceRows();
+const sectors = (await getSectors()).filter((s) => s.data.showTile);
+const testimonial = (await getEntry('testimonials', 'northvale'))!;
+---
+
+<BaseLayout
+  title="Services"
+  description="Preconstruction, general contracting, design-build, construction management and retrofit, all delivered by people on Hawk's own payroll."
+  headerTone="light"
+>
+  <PageHero
+    image={hero}
+    alt="Hawk crew placing concrete on a building deck"
+    eyebrow="Services · Five disciplines, one crew"
+    lines={['One crew.', 'Every trade.']}
+    text="Preconstruction, general contracting, design-build, construction management and retrofit, all delivered by people on our own payroll."
+    meta={[
+      { label: 'SELF-PERFORMED', value: 'Concrete, framing' },
+      { label: 'BONDING', value: 'Up to $250M' },
+      { label: 'WARRANTY', value: '10 years' },
+    ]}
+  />
+  <ServiceList
+    label="(01) DISCIPLINES"
+    sublabel="FIVE DISCIPLINES, ONE CREW"
+    heading="From the first drawing to the final handover, under one roof."
+    rows={rows}
+  />
+  <Sectors sectors={sectors} />
+  <Process label="(03) HOW WE BUILD" />
+  <Proof label="(04) IN THEIR WORDS" testimonial={testimonial} />
+  <ClosingCta
+    label="(05) START A PROJECT"
+    lines={['Not sure which', 'one you need?']}
+    text="Most clients aren't. Send us the site and the budget, and we'll recommend a delivery model in plain English, for free."
+  />
+</BaseLayout>

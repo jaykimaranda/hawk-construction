@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Intro from '../components/sections/Intro.astro';
+import StatsBand from '../components/sections/StatsBand.astro';
+import ServiceList from '../components/sections/ServiceList.astro';
+import Leadership from '../components/sections/Leadership.astro';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import hero from '../assets/images/about-hero.jpg';
+import { stats } from '../data/site';
+
+const milestones = (await getCollection('milestones')).sort((a, b) => Number(a.data.year) - Number(b.data.year));
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="About"
+  description="Family-run since 1987. Hawk still employs its own carpenters, concrete crews and site supers."
+  headerTone="light"
+>
+  <PageHero
+    image={hero}
+    alt="Hawk crew members on site in front of a concrete frame"
+    eyebrow="About Hawk · Family-run since 1987"
+    lines={['Builders,', 'not brokers.']}
+    text="We still employ our own carpenters, concrete crews and site supers. That is why our schedules hold and our buildings do too."
+    meta={[
+      { label: 'FOUNDED', value: 'Vancouver, 1987' },
+      { label: 'PEOPLE', value: '340 on payroll' },
+      { label: 'OFFICES', value: 'Vancouver, Kelowna' },
+    ]}
+  />
+  <Intro
+    label="(01) OUR STORY"
+    sublabel="EST. 1987 / EAST VANCOUVER"
+    lead="Erik Hawkins started with one truck and a framing crew of four."
+    rest="Today his daughter runs the company and his grandson runs our concrete division. The trucks are bigger. The rule is the same: we only promise what our own people can build."
+    link={{ label: 'Meet the leadership', href: '#leadership' }}
+  />
+  <StatsBand items={stats} />
+  <ServiceList
+    label="(02) MILESTONES"
+    sublabel="38 YEARS ON SITE"
+    heading="Thirty-eight years, one name on the site fence."
+    rows={milestones.map((m) => ({
+      number: m.data.year,
+      title: m.data.title,
+      text: m.data.text,
+      current: m.data.current,
+    }))}
+  />
+  <Leadership people={team} />
+  <ClosingCta label="(04) WORK WITH US" lines={['Build with', 'the family.']} />
+</BaseLayout>

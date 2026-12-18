@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectTitle from '../../components/sections/ProjectTitle.astro';
+import SpecSheet from '../../components/sections/SpecSheet.astro';
+import ProjectBrief from '../../components/sections/ProjectBrief.astro';
+import ProjectGallery from '../../components/sections/ProjectGallery.astro';
+import StatsBand from '../../components/sections/StatsBand.astro';
+import NextProject from '../../components/sections/NextProject.astro';
+import { getProjectPages, PROJECT_TOTAL } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const pages = await getProjectPages();
+  return pages.map((project, i) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prev: pages[i - 1] ?? pages[pages.length - 1],
+      next: pages[i + 1] ?? pages[0],
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, prev, next: fallbackNext } = Astro.props;
+const next = (project.data.next && (await getEntry(project.data.next))) || fallbackNext;
+const { Content } = await render(project);
+const position = Number(project.data.number);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <ProjectTitle project={project} prev={prev} next={next} position={position} total={PROJECT_TOTAL} />
+  <SpecSheet project={project} />
+  <ProjectBrief number={project.data.number} lede={project.data.lede}>
+    <Content />
+  </ProjectBrief>
+  {project.data.gallery.length > 0 && <ProjectGallery items={project.data.gallery} />}
+  {project.data.stats.length > 0 && <StatsBand items={project.data.stats} variant="project" label="(02) BY THE NUMBERS" />}
+  <NextProject project={next} />
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+
+/** Underlined text link with a diagonal arrow, e.g. "Our story ↗". */
+interface Props {
+  href: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, tone = 'dark', class: className, ...rest } = Astro.props;
+---
+
+<a href={href} class:list={['text-link', `text-link--tone-${tone}`, className]} {...rest}>
+  <span class="text-link__label"><slot /></span>
+  <ArrowIcon class="text-link__icon" />
+</a>
+
+<style>
+  @layer components {
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-graphite);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .text-link--tone-light {
+      color: #fff;
+    }
+    .text-link__label {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .text-link__label::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: currentColor;
+      transform-origin: right center;
+      transition: transform 0.7s var(--ease-hawk);
+    }
+    .text-link:hover .text-link__label::after {
+      animation: text-link-redraw 0.9s var(--ease-hawk);
+    }
+    .text-link__icon {
+      transition: transform 0.7s var(--ease-hawk);
+    }
+    .text-link:hover .text-link__icon {
+      transform: translate(3px, -3px);
+    }
+    @keyframes text-link-redraw {
+      0% {
+        transform: scaleX(1);
+        transform-origin: right center;
+      }
+      45% {
+        transform: scaleX(0);
+        transform-origin: right center;
+      }
+      55% {
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      100% {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .text-link:hover .text-link__label::after {
+        animation: none;
+      }
+    }
+  }
+</style>

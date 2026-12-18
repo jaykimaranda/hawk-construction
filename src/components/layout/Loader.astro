@@ -1,0 +1,67 @@
+---
+/**
+ * First-visit loader: the HAWK mark draws in, a mono counter runs 00→100,
+ * then the panel wipes up to reveal the hero. Shown once per session.
+ * An inline script in the layout adds `is-returning` to <html> to skip it.
+ */
+---
+
+<div class="loader" data-loader aria-hidden="true" transition:persist="loader">
+  <div class="loader__inner">
+    <svg class="loader__mark" width="84" height="84" viewBox="0 0 28 28">
+      <rect class="loader__bar" x="0.5" y="0.5" width="11" height="27" data-loader-bar></rect>
+      <rect class="loader__bar" x="16.5" y="0.5" width="11" height="27" data-loader-bar></rect>
+      <rect class="loader__connector" x="12" y="11" width="4" height="6" data-loader-connector></rect>
+    </svg>
+    <p class="loader__count"><span data-loader-count>00</span></p>
+  </div>
+  <p class="loader__caption">HAWK CONSTRUCTION · SINCE 1987</p>
+</div>
+
+<style>
+  @layer components {
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-graphite);
+      color: #fff;
+    }
+    .loader__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    .loader__bar {
+      fill: transparent;
+      stroke: #fff;
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .loader__connector {
+      fill: var(--color-signal);
+      opacity: 0;
+    }
+    .loader__count {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+    }
+    .loader__caption {
+      position: absolute;
+      bottom: 40px;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--color-ash);
+    }
+  }
+</style>

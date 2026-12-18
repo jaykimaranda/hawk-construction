@@ -1,0 +1,117 @@
+---
+import RevealImage from '../ui/RevealImage.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { offices } from '../../data/site';
+import vancouver from '../../assets/images/office-vancouver.jpg';
+import kelowna from '../../assets/images/office-kelowna.jpg';
+
+/** Contact page: the two offices on graphite. */
+const images = { 'office-vancouver': vancouver, 'office-kelowna': kelowna } as const;
+---
+
+<section class="offices">
+  <div class="offices__header">
+    <h2 class="offices__heading" data-split>Come by the yard.</h2>
+    <Eyebrow tone="dim">MON–FRI · 7:00–17:00</Eyebrow>
+  </div>
+  <ul class="offices__list">
+    {
+      offices.map((o) => (
+        <li class="offices__item">
+          <RevealImage
+            class="offices__photo"
+            src={images[o.image]}
+            alt={`Hawk ${o.city} office`}
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            widths={[600, 1000, 1400]}
+          />
+          <div class="offices__body">
+            <p class:list={['offices__kind', { 'offices__kind--primary': o.primary }]}>{o.kind}</p>
+            <h3 class="offices__city">{o.city}</h3>
+            <p class="offices__lines">
+              {o.lines.map((l, i) => (i > 0 ? [<br />, l] : l))}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .offices {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+      background: var(--color-graphite);
+      color: #fff;
+    }
+    .offices__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .offices__heading {
+      margin: 0;
+      font-size: var(--text-section);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    .offices__list {
+      display: grid;
+      gap: 48px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @variant md {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .offices__item {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .offices__photo {
+      aspect-ratio: 660 / 400;
+    }
+    .offices__body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid rgb(255 255 255 / 0.2);
+    }
+    .offices__kind {
+      margin: 0;
+      color: var(--color-ash);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+    .offices__kind--primary {
+      color: var(--color-signal);
+    }
+    .offices__city {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 36px;
+      letter-spacing: -0.02em;
+    }
+    .offices__lines {
+      margin: 0;
+      color: var(--color-mist);
+      font-size: 17px;
+      line-height: 26px;
+    }
+  }
+</style>

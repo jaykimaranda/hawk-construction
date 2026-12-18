@@ -1,0 +1,49 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceTitle from '../../components/sections/ServiceTitle.astro';
+import ServiceScope from '../../components/sections/ServiceScope.astro';
+import CompareTable from '../../components/sections/CompareTable.astro';
+import RelatedProjects from '../../components/sections/RelatedProjects.astro';
+import Faq from '../../components/sections/Faq.astro';
+import OtherServices from '../../components/sections/OtherServices.astro';
+import ClosingCta from '../../components/sections/ClosingCta.astro';
+import { getServices } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const services = await getServices();
+  return services.map((service, i) => ({
+    params: { id: service.id },
+    props: { service, prev: services[i - 1], next: services[i + 1], all: services },
+  }));
+}) satisfies GetStaticPaths;
+
+const { service, prev, next, all } = Astro.props;
+const s = service.data;
+
+const related = await Promise.all(
+  s.related.map(async (r) => {
+    const project = r.project ? await getEntry(r.project) : undefined;
+    const linked = project?.data.hasPage;
+    return {
+      title: r.title ?? project?.data.title ?? '',
+      meta: r.meta,
+      image: (r.image ?? project?.data.image)!,
+      alt: r.imageAlt ?? project?.data.imageAlt ?? '',
+      href: linked ? `/projects/${project!.id}/` : undefined,
+      transitionName: linked ? `project-${project!.id}` : undefined,
+    };
+  }),
+);
+---
+
+<BaseLayout title={s.title} description={s.summary}>
+  <ServiceTitle service={service} prev={prev} next={next} total={all.length} />
+  <ServiceScope intro={s.scopeIntro} items={s.scope} />
+  <CompareTable heading={s.compareHeading} highlight={s.compareHighlight} />
+  <RelatedProjects heading={s.relatedHeading} count={s.relatedCount} items={related} />
+  <Faq items={s.faq} />
+  <OtherServices services={all.filter((o) => o.id !== service.id)} />
+  <ClosingCta label="(05) START A PROJECT" lines={s.ctaHeading} text={s.ctaText} />
+</BaseLayout>

@@ -1,0 +1,143 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Eyebrow from '../ui/Eyebrow.astro';
+
+/**
+ * Project detail top: breadcrumb with prev/next, title, summary and the hero photo.
+ * The hero shares a view-transition name with the project card, so the card image morphs into it.
+ */
+interface Props {
+  project: CollectionEntry<'projects'>;
+  prev?: CollectionEntry<'projects'>;
+  next?: CollectionEntry<'projects'>;
+  position: number;
+  total: number;
+}
+const { project, prev, next, position, total } = Astro.props;
+const p = project.data;
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+
+<section class="project-title">
+  <div class="project-title__crumbs">
+    <p class="project-title__path" data-scramble>
+      <a href="/projects/">PROJECTS</a> / {p.sector.toUpperCase()} / {p.title.toUpperCase()}
+    </p>
+    <p class="project-title__pager">
+      {prev ? <a href={`/projects/${prev.id}/`}>← PREV</a> : <span>← PREV</span>}
+      <span class="project-title__position">
+        {pad(position)} / {pad(total)}
+      </span>
+      {next ? <a href={`/projects/${next.id}/`}>NEXT →</a> : <span>NEXT →</span>}
+    </p>
+  </div>
+  <div class="project-title__head">
+    <div class="project-title__main">
+      <Eyebrow dot>{p.sector} · COMPLETED {p.year}</Eyebrow>
+      <h1 class="project-title__heading" data-split data-split-hero>{p.title}</h1>
+    </div>
+    {p.summary && <p class="project-title__summary">{p.summary}</p>}
+  </div>
+</section>
+<div class="project-title__hero" data-parallax-wrap>
+  <div class="project-title__media" transition:name={`project-${project.id}`} data-hero-media>
+    <Image
+      class="project-title__img"
+      src={p.image}
+      alt={p.imageAlt}
+      widths={[800, 1400, 2000, 2400].filter((w) => w <= p.image.width)}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      data-parallax-img
+    />
+  </div>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .project-title {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: clamp(7.5rem, 10vw, 9rem) var(--spacing-gutter) 64px;
+    }
+    .project-title__crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-rule);
+      color: var(--color-steel);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .project-title__crumbs p {
+      margin: 0;
+    }
+    .project-title__crumbs a {
+      color: var(--color-graphite);
+      text-decoration: none;
+    }
+    .project-title__crumbs a:hover {
+      color: var(--color-signal);
+    }
+    .project-title__pager {
+      display: flex;
+      gap: 20px;
+    }
+    .project-title__position {
+      color: var(--color-graphite);
+    }
+    .project-title__head {
+      display: grid;
+      gap: 32px 24px;
+      align-items: end;
+
+      @variant lg {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+      }
+    }
+    .project-title__main {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .project-title__heading {
+      max-width: 9.5em;
+      margin: 0;
+      color: var(--color-graphite);
+      font-size: var(--text-display-sm);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+    .project-title__summary {
+      margin: 0;
+      color: var(--color-iron);
+      font-size: 19px;
+      line-height: 28px;
+    }
+    .project-title__hero {
+      position: relative;
+      height: clamp(420px, 55.5vw, 800px);
+      overflow: hidden;
+    }
+    .project-title__media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-photo);
+    }
+    .project-title__img {
+      width: 100%;
+      height: 115%;
+      object-fit: cover;
+    }
+  }
+</style>

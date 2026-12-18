@@ -1,0 +1,90 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site';
+
+/** Signal-orange closing band: "Let’s build what’s next." */
+interface Props {
+  label: string;
+  lines: [string, string] | string[];
+  text?: string;
+}
+const {
+  label,
+  lines,
+  text = 'Tell us about the site, the timeline and the budget. A project lead, not a salesperson, will call you back within one working day.',
+} = Astro.props;
+---
+
+<section class="closing-cta">
+  <Eyebrow>{label}</Eyebrow>
+  <h2 class="closing-cta__heading" data-split>{lines[0]}<br />{lines[1]}</h2>
+  <div class="closing-cta__footer">
+    <span class="closing-cta__rule" data-hairline aria-hidden="true"></span>
+    <p class="closing-cta__text">{text}</p>
+    <div class="closing-cta__actions">
+      <Button href="/contact/" variant="graphite" size="lg" class="closing-cta__quote">Get a quote</Button>
+      <Button href={site.phoneHref} variant="outline" size="lg" icon="none">{site.phone}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .closing-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      overflow: clip;
+      padding: var(--spacing-section-sm) var(--spacing-gutter) 64px;
+      background: var(--color-signal);
+      color: var(--color-graphite);
+    }
+    .closing-cta__heading {
+      margin: 0;
+      font-size: var(--text-display);
+      font-weight: 500;
+      line-height: 0.893;
+      letter-spacing: -0.05em;
+    }
+    .closing-cta__footer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 28px;
+
+      @variant lg {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .closing-cta__rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgb(20 21 23 / 0.35);
+      transform-origin: left center;
+    }
+    .closing-cta__text {
+      max-width: 460px;
+      margin: 0;
+      font-size: 19px;
+      line-height: 28px;
+    }
+    .closing-cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    /* On the orange band the graphite button fills with paper, not orange */
+    .closing-cta__quote {
+      --button-fill: var(--color-paper);
+    }
+  }
+</style>

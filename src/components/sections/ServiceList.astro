@@ -1,0 +1,177 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import SectionHeader from './SectionHeader.astro';
+
+/**
+ * Dark list of numbered rows (services on Home/Services, milestones on About).
+ * Rows open up on hover; when rows have images, a preview follows the cursor.
+ */
+interface Row {
+  number: string;
+  title: string;
+  text: string;
+  href?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  current?: boolean;
+}
+interface Props {
+  label: string;
+  sublabel: string;
+  heading: string;
+  rows: Row[];
+}
+const { label, sublabel, heading, rows } = Astro.props;
+const hasPreview = rows.some((r) => r.image);
+---
+
+<section class="service-list" data-service-list>
+  <SectionHeader label={label} sublabel={sublabel} heading={heading} tone="dark" />
+  <ol class="service-list__rows">
+    {
+      rows.map((row) => {
+        const Tag = row.href ? 'a' : 'div';
+        return (
+          <li class:list={['service-list__item', { 'service-list__item--current': row.current }]} data-row>
+            <span class="service-list__rule" data-hairline aria-hidden="true" />
+            <Tag class="service-list__row" href={row.href} data-preview-index={row.image ? rows.indexOf(row) : undefined}>
+              <span class="service-list__number">{row.number}</span>
+              <span class="service-list__title">{row.title}</span>
+              <span class="service-list__text">{row.text}</span>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ol>
+  {
+    hasPreview && (
+      <div class="service-list__preview" data-preview aria-hidden="true">
+        {rows.map((row, i) =>
+          row.image ? (
+            <Image
+              class="service-list__preview-img"
+              src={row.image}
+              alt=""
+              widths={[480]}
+              sizes="240px"
+              data-preview-img={i}
+              loading="lazy"
+            />
+          ) : null,
+        )}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .service-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+      background: var(--color-graphite);
+      color: #fff;
+    }
+    .service-list__rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgb(255 255 255 / 0.2);
+    }
+    .service-list__item {
+      position: relative;
+    }
+    .service-list__rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgb(255 255 255 / 0.2);
+      transform-origin: left center;
+    }
+    .service-list__row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 8px 24px;
+      align-items: center;
+      padding-block: 28px;
+      color: inherit;
+      text-decoration: none;
+      transition: padding 0.8s var(--ease-hawk);
+
+      @variant lg {
+        grid-template-columns: 96px minmax(0, 760fr) minmax(0, 440fr);
+        padding-block: 36px;
+      }
+    }
+    .service-list__row:hover {
+      @variant lg {
+        padding-block: 52px;
+      }
+    }
+    .service-list__number {
+      color: var(--color-ash);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 0.06em;
+      transition: color 0.6s var(--ease-hawk);
+    }
+    .service-list__title {
+      font-size: var(--text-row);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      transition: color 0.6s var(--ease-hawk);
+    }
+    .service-list__text {
+      grid-column: 2;
+      color: var(--color-mist);
+      font-size: 17px;
+      line-height: 26px;
+      transition: color 0.6s var(--ease-hawk);
+
+      @variant lg {
+        grid-column: auto;
+      }
+    }
+    .service-list__row:hover .service-list__number,
+    .service-list__row:hover .service-list__title,
+    .service-list__item--current .service-list__number,
+    .service-list__item--current .service-list__title {
+      color: var(--color-signal);
+    }
+    .service-list__row:hover .service-list__text,
+    .service-list__item--current .service-list__text {
+      color: #fff;
+    }
+
+    .service-list__preview {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 5;
+      width: 232px;
+      height: 174px;
+      overflow: hidden;
+      pointer-events: none;
+      visibility: hidden;
+      background: var(--color-photo);
+    }
+    .service-list__preview-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+    }
+  }
+</style>

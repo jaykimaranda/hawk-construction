@@ -1,0 +1,47 @@
+---
+/**
+ * HAWK logo: two-bar mark with a signal connector, plus the wordmark.
+ * The bars use currentColor, so the parent sets light or dark.
+ */
+interface Props {
+  name?: string;
+  markOnly?: boolean;
+  class?: string;
+}
+const { name = 'HAWK', markOnly = false, class: className, ...rest } = Astro.props;
+---
+
+<span class:list={['logo', className]} {...rest}>
+  <svg class="logo__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+    <rect x="0" y="0" width="12" height="28" fill="currentColor"></rect>
+    <rect x="16" y="0" width="12" height="28" fill="currentColor"></rect>
+    <rect class="logo__connector" x="12" y="11" width="4" height="6"></rect>
+  </svg>
+  {!markOnly && <span class="logo__wordmark">{name}</span>}
+</span>
+
+<style>
+  @layer components {
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+    }
+    .logo__mark {
+      flex-shrink: 0;
+      display: block;
+    }
+    .logo__connector {
+      fill: var(--color-signal);
+    }
+    .logo__wordmark {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 28px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+  }
+</style>

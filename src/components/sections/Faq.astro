@@ -1,0 +1,113 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+
+/**
+ * "(04) QUESTIONS OWNERS ASK". Native <details> so it works without JS;
+ * the motion script animates the height open and closed. The first item starts open.
+ */
+interface Props {
+  items: { question: string; answer: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="faq">
+  <div class="faq__labels">
+    <Eyebrow>(04) QUESTIONS OWNERS ASK</Eyebrow>
+  </div>
+  <div class="faq__list">
+    {
+      items.map((item, i) => (
+        <details class="faq__item" open={i === 0} data-faq>
+          <summary class="faq__question">
+            <span>{item.question}</span>
+            <span class="faq__icon" aria-hidden="true" />
+          </summary>
+          <div class="faq__answer" data-faq-body>
+            <p class="faq__text">{item.answer}</p>
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .faq {
+      display: grid;
+      gap: 32px 24px;
+      padding: var(--spacing-section) var(--spacing-gutter);
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .faq__list {
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .faq__item {
+      border-top: 1px solid var(--color-rule);
+    }
+    .faq__item:first-child {
+      border-top-color: var(--color-graphite);
+    }
+    .faq__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 28px;
+      color: var(--color-graphite);
+      font-size: clamp(20px, 1.8vw, 26px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq__question::-webkit-details-marker {
+      display: none;
+    }
+    .faq__icon {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .faq__icon::before,
+    .faq__icon::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1.5px;
+      background: var(--color-graphite);
+      transition:
+        transform 0.6s var(--ease-hawk),
+        background-color 0.6s var(--ease-hawk);
+    }
+    .faq__icon::after {
+      transform: rotate(90deg);
+    }
+    .faq__item[open] .faq__icon::before {
+      background: var(--color-signal);
+    }
+    .faq__item[open] .faq__icon::after {
+      transform: rotate(90deg) scaleX(0);
+    }
+    .faq__answer {
+      overflow: hidden;
+    }
+    .faq__text {
+      max-width: 680px;
+      margin: 0;
+      padding-bottom: 32px;
+      color: var(--color-slate);
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+</style>

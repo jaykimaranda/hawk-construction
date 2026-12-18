@@ -1,0 +1,57 @@
+---
+/**
+ * Mono label such as "(01) WHO WE ARE". Scrambles in on scroll.
+ * tone: ink (graphite), muted (steel), light (white), dim (ash on dark), signal.
+ */
+interface Props {
+  tone?: 'ink' | 'muted' | 'light' | 'dim' | 'signal';
+  size?: 'sm' | 'md';
+  dot?: boolean;
+  scramble?: boolean;
+  as?: 'p' | 'span' | 'h2' | 'div';
+  class?: string;
+  [key: string]: unknown;
+}
+const { tone = 'ink', size = 'md', dot = false, scramble = true, as: Tag = 'p', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['eyebrow', `eyebrow--tone-${tone}`, `eyebrow--size-${size}`, className]} {...rest}>
+  {dot && <span class="eyebrow__dot" aria-hidden="true">●</span>}
+  <span class="eyebrow__text" data-scramble={scramble ? '' : undefined}><slot /></span>
+</Tag>
+
+<style>
+  @layer components {
+    .eyebrow {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9em;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 16px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .eyebrow--size-sm {
+      font-size: 12px;
+    }
+    .eyebrow--tone-ink {
+      color: var(--color-graphite);
+    }
+    .eyebrow--tone-muted {
+      color: var(--color-steel);
+    }
+    .eyebrow--tone-light {
+      color: #fff;
+    }
+    .eyebrow--tone-dim {
+      color: var(--color-ash);
+    }
+    .eyebrow--tone-signal {
+      color: var(--color-signal);
+    }
+    .eyebrow__dot {
+      color: var(--color-signal);
+    }
+  }
+</style>

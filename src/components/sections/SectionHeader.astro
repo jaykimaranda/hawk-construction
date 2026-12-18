@@ -1,0 +1,74 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+
+/** Left column: numbered label + sub-label. Right column: the section headline. */
+interface Props {
+  label: string;
+  sublabel?: string;
+  heading: string;
+  tone?: 'light' | 'dark';
+  align?: 'start' | 'end';
+  size?: 'md' | 'sm';
+  as?: 'h2' | 'h1';
+  class?: string;
+}
+const {
+  label,
+  sublabel,
+  heading,
+  tone = 'light',
+  align = 'start',
+  size = 'md',
+  as: Heading = 'h2',
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['section-header', `section-header--tone-${tone}`, `section-header--align-${align}`, className]}>
+  <div class="section-header__labels">
+    <Eyebrow tone={tone === 'dark' ? 'light' : 'ink'}>{label}</Eyebrow>
+    {sublabel && <Eyebrow tone={tone === 'dark' ? 'dim' : 'muted'}>{sublabel}</Eyebrow>}
+  </div>
+  <Heading class:list={['section-header__heading', `section-header__heading--size-${size}`]} data-split>
+    {heading}
+  </Heading>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+
+  @layer components {
+    .section-header {
+      display: grid;
+      gap: 28px 24px;
+      color: var(--color-graphite);
+
+      @variant lg {
+        grid-template-columns: minmax(0, 432fr) minmax(0, 888fr);
+      }
+    }
+    .section-header--align-end {
+      align-items: end;
+    }
+    .section-header--tone-dark {
+      color: #fff;
+    }
+    .section-header__labels {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section-header__heading {
+      margin: 0;
+      font-size: var(--text-section);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .section-header__heading--size-sm {
+      font-size: var(--text-section-sm);
+      line-height: 1.03;
+    }
+  }
+</style>
