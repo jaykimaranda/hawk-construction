@@ -43,11 +43,11 @@ const { label } = Astro.props;
   </div>
 
   <div class="process__track">
-    <span class="process__progress" data-process-progress aria-hidden="true"></span>
     <ol class="process__steps">
       {
         steps.map((step, i) => (
           <li class:list={['process__step', { 'process__step--active': i === 0 }]} data-process-step>
+            <span class="process__step-line" data-process-line aria-hidden="true" />
             <p class="process__step-number">STEP {String(i + 1).padStart(2, '0')}</p>
             <div class="process__step-body">
               <h3 class="process__step-title">{step.title}</h3>
@@ -141,16 +141,19 @@ const { label } = Astro.props;
     .process__track {
       position: relative;
     }
-    .process__progress {
+    .process__step-line {
       position: absolute;
       left: 0;
       right: 0;
-      top: 0;
-      z-index: 1;
+      top: -1px;
       height: 2px;
       background: var(--color-signal);
-      transform: scaleX(0.2);
+      transform: scaleX(0);
       transform-origin: left center;
+      will-change: transform;
+    }
+    .process__step--active .process__step-line {
+      transform: scaleX(1);
     }
     .process__steps {
       display: grid;
@@ -164,6 +167,7 @@ const { label } = Astro.props;
       }
     }
     .process__step {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 48px;
@@ -177,7 +181,6 @@ const { label } = Astro.props;
       font-size: 13px;
       line-height: 16px;
       letter-spacing: 0.08em;
-      transition: color 0.5s var(--ease-hawk);
     }
     .process__step--active .process__step-number {
       color: var(--color-signal);
@@ -186,7 +189,6 @@ const { label } = Astro.props;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: opacity 0.5s var(--ease-hawk);
     }
     .process__step-title {
       margin: 0;

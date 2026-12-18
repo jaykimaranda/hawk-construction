@@ -340,32 +340,58 @@ function processSteps(c: Conditions) {
   const section = document.querySelector<HTMLElement>('[data-process]');
   if (!section) return;
   const steps = $('[data-process-step]', section);
-  const progress = section.querySelector('[data-process-progress]');
-  const activate = (index: number) =>
-    steps.forEach((s, i) => s.classList.toggle('process__step--active', i <= index));
+  const part = (s: Element, sel: string) => s.querySelector<HTMLElement>(sel);
+  const lines = steps.map((s) => part(s, '[data-process-line]'));
+  const numbers = steps.map((s) => part(s, '.process__step-number'));
+  const bodies = steps.map((s) => part(s, '.process__step-body'));
+  const signal = getComputedStyle(section).getPropertyValue('--color-signal').trim() || '#ff5a1f';
 
-  if (c.reduced || !c.lg) {
-    gsap.set(progress, { scaleX: 1 });
-    activate(steps.length - 1);
+  if (c.reduced) {
+    gsap.set(lines, { scaleX: 1 });
+    steps.forEach((s) => s.classList.add('process__step--active'));
     return;
   }
-  activate(0);
-  gsap.set(steps.slice(1).map((s) => s.querySelector('.process__step-body')), { opacity: 0.35 });
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'bottom bottom',
-    end: () => `+=${window.innerHeight * 1.6}`,
-    pin: true,
-    scrub: true,
-    onUpdate: (self) => {
-      const p = self.progress;
-      gsap.set(progress, { scaleX: 0.2 + p * 0.8 });
-      const index = Math.min(steps.length - 1, Math.floor(p * steps.length));
-      steps.forEach((s, i) => {
-        s.classList.toggle('process__step--active', i <= index);
-        gsap.to(s.querySelector('.process__step-body'), { opacity: i <= index ? 1 : 0.35, duration: 0.4, overwrite: true });
-      });
-    },
+
+  // Everything starts dim; motion owns the active state from here.
+  steps.forEach((s) => s.classList.remove('process__step--active'));
+  const steel = getComputedStyle(numbers[0]!).color;
+  gsap.set(lines, { scaleX: 0 });
+  gsap.set(bodies, { opacity: 0.3, y: 14 });
+  gsap.set(numbers, { color: steel });
+
+  if (c.lg) {
+    // Pinned: one orange line runs across the five columns. Each step lights up as the line reaches it.
+    gsap.set(bodies[0], { opacity: 1, y: 0 });
+    gsap.set(numbers[0], { color: signal });
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'bottom bottom',
+        end: () => `+=${window.innerHeight * 2}`,
+        pin: true,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+      },
+    });
+    steps.forEach((_, i) => {
+      tl.to(lines[i], { scaleX: 1, duration: 1 }, i);
+      if (i > 0) {
+        tl.to(bodies[i], { opacity: 1, y: 0, duration: 0.45, ease: 'hawk' }, i - 0.05);
+        tl.to(numbers[i], { color: signal, duration: 0.3 }, i - 0.05);
+      }
+    });
+    tl.to({}, { duration: 0.4 });
+    return;
+  }
+
+  // Phones and tablets: steps are stacked. Each one draws its line and lights up as it scrolls in.
+  steps.forEach((s, i) => {
+    gsap
+      .timeline({ scrollTrigger: { trigger: s, start: 'top 85%', end: 'top 50%', scrub: 0.6 } })
+      .to(lines[i], { scaleX: 1, duration: 1, ease: 'none' }, 0)
+      .to(numbers[i], { color: signal, duration: 0.3, ease: 'none' }, 0.1)
+      .to(bodies[i], { opacity: 1, y: 0, duration: 0.7, ease: 'hawk' }, 0.15);
   });
 }
 
